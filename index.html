@@ -214,7 +214,7 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
 <style>
   #current-build .cb{background:rgb(var(--panel));border:1px solid rgb(var(--line));position:relative;overflow:hidden}
   #current-build .cb::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:rgb(var(--orange))}
-  #current-build .stage{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  #current-build .stage{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
   #current-build .stage i{display:block;height:4px;background:rgb(var(--line))}
   #current-build .stage i.on{background:rgb(var(--orange));animation:cbpulse 2s ease-in-out infinite}
   #current-build .stage i.done{background:rgb(var(--orange))}
@@ -258,6 +258,60 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
   #uc-modal .ustripe{height:6px;background:repeating-linear-gradient(135deg,rgb(var(--orange)) 0 12px,rgb(var(--bg)) 12px 24px)}
   #models-modal .mbox{box-shadow:inset 3px 0 0 rgb(var(--orange))}
   #models-modal .ustripe{height:6px;position:sticky;top:0;z-index:2;background:repeating-linear-gradient(135deg,rgb(var(--orange)) 0 12px,rgb(var(--bg)) 12px 24px)}
+  #gearbox-build{border-top:1px solid rgb(var(--line));min-width:0}
+  #gearbox-build .gb-stage{background:#000;border:1px solid rgb(var(--line));aspect-ratio:16/9;overflow:hidden}
+  #gearbox-build .gb-stage img{display:block;width:100%;height:100%;object-fit:cover}
+  #gearbox-build .gb-nav{border:1px solid rgb(var(--line));color:rgb(var(--ink));padding:.75rem 1.1rem;letter-spacing:.06em;transition:border-color .25s,color .25s}
+  #gearbox-build .gb-nav:hover{border-color:rgb(var(--orange));color:rgb(var(--orange))}
+  #gearbox-build .gb-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+  #gearbox-build .gb-t{position:relative;border:1px solid rgb(var(--line));aspect-ratio:16/10;overflow:hidden;background:#000}
+  #gearbox-build .gb-t img{width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .25s}
+  #gearbox-build .gb-t span{position:absolute;left:0;bottom:0;padding:1px 5px;background:rgba(0,0,0,.75);color:#fff;font:10px "IBM Plex Mono",monospace}
+  #gearbox-build .gb-t:hover img,#gearbox-build .gb-t[aria-current] img{opacity:1}
+  #gearbox-build .gb-t[aria-current]{border-color:rgb(var(--orange))}
+  #gearbox-build .gb-t[aria-current] span{background:rgb(var(--orange));color:#111}
+  @media(min-width:768px){#gearbox-build .gb-copy{min-height:14.5rem}}
+  @media(max-width:767px){#gearbox-build .gb-copy{min-height:15rem}#gearbox-build .gb-strip{display:flex;overflow-x:auto;padding-bottom:6px}#gearbox-build .gb-t{flex:0 0 92px}}
+  #com-modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:1rem}
+  #com-modal.open{display:flex}
+  #com-modal .cbox{position:relative;background:rgb(var(--panel));border:1px solid rgb(var(--line));width:100%;max-width:62rem;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+  #com-modal .cbox::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:rgb(var(--orange));z-index:5;pointer-events:none}
+  #com-modal .ustripe{height:6px;flex:none;background:repeating-linear-gradient(135deg,rgb(var(--orange)) 0 12px,rgb(var(--bg)) 12px 24px)}
+  #com-modal .chead{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem 1rem 1.5rem;border-bottom:1px solid rgb(var(--line));flex:none}
+  #com-modal .chead p{font:11px "IBM Plex Mono",monospace;color:rgb(var(--orange));margin:0}
+  #com-modal .chead h3{font-size:1.25rem;font-weight:700;color:rgb(var(--ink));margin:0}
+  #com-close{font:12px "IBM Plex Mono",monospace;color:rgb(var(--mute));background:none;border:0;cursor:pointer}
+  #com-close:hover{color:rgb(var(--orange))}
+  #com-modal .stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgb(var(--line));flex:none}
+  #com-modal .stat{padding:.85rem 1.25rem .85rem 1.5rem;border-right:1px solid rgb(var(--line))}
+  #com-modal .stat:last-child{border-right:0}
+  #com-modal .stat b{display:block;font:11px "IBM Plex Mono",monospace;color:rgb(var(--mute));font-weight:400;letter-spacing:.08em}
+  #com-modal .stat span{font:600 1.25rem "IBM Plex Mono",monospace;color:rgb(var(--ink))}
+  #com-modal .tools{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.75rem 1.25rem .75rem 1.5rem;border-bottom:1px solid rgb(var(--line));flex:none}
+  #com-modal .chip{font:11px "IBM Plex Mono",monospace;letter-spacing:.06em;color:rgb(var(--mute));background:none;border:1px solid rgb(var(--line));padding:.35rem .7rem;cursor:pointer}
+  #com-modal .chip.on{color:rgb(var(--orange));border-color:rgb(var(--orange))}
+  #com-q{flex:1;min-width:9rem;font:12px "IBM Plex Mono",monospace;color:rgb(var(--ink));background:rgb(var(--bg));border:1px solid rgb(var(--line));padding:.4rem .7rem;outline:0}
+  #com-q:focus{border-color:rgb(var(--orange))}
+  #com-modal .cwrap{overflow:auto;flex:1;min-height:8rem}
+  #com-modal table{width:100%;border-collapse:collapse;min-width:640px;font-size:13px}
+  #com-modal thead th{position:sticky;top:0;z-index:1;background:rgb(var(--panel));font:11px "IBM Plex Mono",monospace;letter-spacing:.08em;color:rgb(var(--mute));font-weight:400;text-align:left;padding:.6rem .75rem;border-bottom:1px solid rgb(var(--line))}
+  #com-modal td{padding:.5rem .75rem;border-bottom:1px solid rgb(var(--line));color:rgb(var(--ink));vertical-align:top}
+  #com-modal td.n,#com-modal th.n{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+  #com-modal td.m{font-family:"IBM Plex Mono",monospace;color:rgb(var(--mute));white-space:nowrap;font-size:12px}
+  #com-modal tr.sec td{background:rgb(var(--alt));font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:rgb(var(--orange));padding:.55rem .75rem .55rem 1.5rem}
+  #com-modal tr.sec td small{color:rgb(var(--mute));font-weight:400;margin-left:.6rem}
+  #com-modal td:first-child,#com-modal th:first-child{padding-left:1.5rem}
+  #com-modal .nm small{display:block;color:rgb(var(--mute));font-size:11px;margin-top:2px}
+  #com-modal .pill2{display:inline-block;font:11px "IBM Plex Mono",monospace;padding:.15rem .5rem;border:1px solid;white-space:nowrap}
+  #com-modal .s-done{color:#7bd88f;border-color:rgba(123,216,143,.45)}
+  #com-modal .s-prog{color:#6cb6ff;border-color:rgba(108,182,255,.45)}
+  #com-modal .s-todo{color:rgb(var(--mute));border-color:rgb(var(--line))}
+  #com-modal .s-free{color:#c3a6ff;border-color:rgba(195,166,255,.45)}
+  #com-modal .s-bad{color:#ff8a65;border-color:rgba(255,138,101,.45)}
+  #com-modal .s-none{color:rgb(var(--mute));opacity:.6}
+  #com-modal .cfoot{padding:.7rem 1.25rem .7rem 1.5rem;border-top:1px solid rgb(var(--line));font:11px "IBM Plex Mono",monospace;color:rgb(var(--mute));flex:none}
+  #com-modal .empty{padding:2rem 1.5rem;color:rgb(var(--mute));font:12px "IBM Plex Mono",monospace}
+  @media(max-width:640px){#com-modal .stats{grid-template-columns:repeat(2,1fr)}#com-modal .stat:nth-child(2){border-right:0}#com-modal .stat:nth-child(-n+2){border-bottom:1px solid rgb(var(--line))}}
 </style>
 </head>
 <body class="font-sans antialiased">
@@ -367,14 +421,15 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
       </div>
       <h2 class="mt-5 text-3xl md:text-5xl font-bold tracking-tight text-white leading-none">6-DOF Robotic Arm</h2>
       <p class="mt-5 leading-relaxed text-ink">A desktop industrial arm in the style of a Universal Robots cobot, with every part designed and printed by me. The piece I care about most is the gearbox: a stackable 5:1 planetary stage, so I can add stages on top whenever a joint needs more torque.</p>
-      <p class="mt-3 leading-relaxed text-ink">Every joint uses the same 42 mm NEMA 17 motor and the same round 56 mm housing, printed in PLA-CF. Only the motor height changes. The gearbox is done, so now I'm designing the links and joints around it.</p>
+      <p class="mt-3 leading-relaxed text-ink">Every joint uses a 42 mm NEMA 17 motor and the same round 56 mm housing, printed in PLA-CF. Only the motor height changes. Joints 1 to 3 do the heavy lifting, so they get two stages (25:1). Joints 4 to 6 get by with one (5:1).</p>
+      <p class="mt-3 leading-relaxed text-ink">A two-stage gearbox is now built and bolted to its motor, and the <a href="#gearbox-build" class="text-orange underline underline-offset-4">assembly photos</a> are below. The motors, drivers and encoders are sourced. Still to come: the main PCB, plus printing the base, the links and the encoder holders.</p>
       <p class="mt-8 font-mono text-[11px] text-mute">SPEC SHEET</p>
-      <div class="mt-3 flex flex-wrap gap-2"><span class="pill">[ <span class="text-mute">STATUS:</span> UNDER CONSTRUCTION ]</span><span class="pill">[ <span class="text-mute">DOF:</span> 6 + GRIPPER ]</span><span class="pill">[ <span class="text-mute">REACH TARGET:</span> 40 CM ]</span><span class="pill">[ <span class="text-mute">PAYLOAD TARGET:</span> 250 G ]</span><span class="pill">[ <span class="text-mute">ACTUATION:</span> NEMA 17 ]</span><span class="pill">[ <span class="text-mute">TRANSMISSION:</span> 5:1 PLANETARY, STACKABLE ]</span><span class="pill">[ <span class="text-mute">MATERIAL:</span> PLA-CF ]</span></div>
+      <div class="mt-3 flex flex-wrap gap-2"><span class="pill">[ <span class="text-mute">STATUS:</span> UNDER CONSTRUCTION ]</span><span class="pill">[ <span class="text-mute">DOF:</span> 6 + GRIPPER ]</span><span class="pill">[ <span class="text-mute">REACH TARGET:</span> 40 CM ]</span><span class="pill">[ <span class="text-mute">PAYLOAD TARGET:</span> 250 G ]</span><span class="pill">[ <span class="text-mute">ACTUATION:</span> NEMA 17 ]</span><span class="pill">[ <span class="text-mute">TRANSMISSION:</span> 5:1 PLANETARY, STACKABLE ]</span><span class="pill">[ <span class="text-mute">RATIOS:</span> 25:1 (J1-J3), 5:1 (J4-J6) ]</span><span class="pill">[ <span class="text-mute">CONTROL:</span> ARDUINO MEGA PRO, 6X TMC2209, 6X AS5600 ]</span><span class="pill">[ <span class="text-mute">SPONSORS:</span> SIMPLY BEARINGS, STEPPERONLINE ]</span><span class="pill">[ <span class="text-mute">MATERIAL:</span> PLA-CF ]</span></div>
       <p class="mt-8 font-mono text-[11px] text-mute">BUILD LOG</p>
-      <div class="mt-3 stage" aria-hidden="true"><i class="done"></i><i class="on"></i><i></i><i></i></div>
-      <div class="mt-3 grid grid-cols-2 md:grid-cols-4 gap-4"><div class="step done">01<b>GEARBOX</b>DONE</div><div class="step on">02<b>LINKS &amp; JOINTS</b>IN PROGRESS</div><div class="step ">03<b>ELECTRONICS</b>NEXT</div><div class="step ">04<b>ASSEMBLY &amp; TESTS</b>NEXT</div></div>
+      <div class="mt-3 stage" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="mt-3 grid grid-cols-2 md:grid-cols-4 gap-4"><div class="step done">01<b>GEARBOX</b>DONE</div><div class="step done">02<b>LINKS &amp; JOINTS</b>DESIGNED</div><div class="step done">03<b>ELECTRONICS</b>PARTS SOURCED</div><div class="step on">04<b>ASSEMBLY &amp; TESTS</b>IN PROGRESS</div><div class="step ">05<b>MAIN PCB DELIVERY</b>NEXT</div><div class="step ">06<b>ELECTRONICS INTEGRATION</b>UPCOMING</div><div class="step ">07<b>FULL-SYSTEM TESTING</b>UPCOMING</div></div>
       <div class="mt-8 flex flex-wrap gap-3"><button type="button" id="models-btn" class="inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>MODELS<span class="text-mute">/ 2</span></button><button type="button" class="uc-btn inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog" data-uc="COM">COM</button><button type="button" class="uc-btn inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog" data-uc="STLs">STL'S</button><button type="button" class="uc-btn inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog" data-uc="Documentation">DOCUMENTATION</button></div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>MODELS<span class="text-mute whitespace-nowrap">/ 2</span></button><button type="button" id="com-btn" class=" inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog">BOM<span class="text-mute whitespace-nowrap">/ 96</span></button><button type="button" class="uc-btn inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog" data-uc="STLs">STL'S</button><button type="button" class="uc-btn inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog" data-uc="Documentation">DOCUMENTATION</button></div>
     </div>
     <div class="md:col-span-5 viz p-6 md:p-8 flex flex-col justify-center">
       <svg viewBox="70 -60 1030 650" role="img" aria-label="Side-view line drawing of the six-axis robotic arm, slowly moving">
@@ -442,6 +497,22 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
         </g>
         <text class="tx" x="80" y="584">SIDE VIEW, SIMPLIFIED FROM CAD</text>
       </svg>
+    </div>
+    <!-- gearbox assembly: steps live in the data-* attributes of the .gb-t buttons -->
+    <div id="gearbox-build" class="md:col-span-12 gb p-6 md:p-10 pl-7 md:pl-12">
+      <div class="grid md:grid-cols-12 gap-6 md:gap-10 items-center">
+        <div class="md:col-span-7 gb-stage"><img id="gb-img" src="assets/images/gearbox/00-parts.jpg" alt="Parts laid out" width="1800" height="1013" loading="lazy"></div>
+        <div class="md:col-span-5">
+          <p class="font-mono text-xs text-orange">[ TWO-STAGE GEARBOX ASSEMBLY ]</p>
+          <div aria-live="polite" class="gb-copy">
+            <p id="gb-n" class="mt-5 font-mono text-[11px] text-mute">00 / 11</p>
+            <h3 id="gb-title" class="mt-2 text-2xl md:text-3xl font-bold tracking-tight text-white">Parts laid out</h3>
+            <p id="gb-desc" class="mt-3 leading-relaxed text-ink">Everything for one joint before assembly: the NEMA 17 motor, two ring gears, base and cover plates, carriers, planet gears and hardware. The gray parts belong to the arm the gearbox bolts into.</p>
+          </div>
+          <div class="mt-6 flex gap-3 font-mono text-xs"><button type="button" id="gb-prev" class="gb-nav">&larr; PREV</button><button type="button" id="gb-next" class="gb-nav">NEXT &rarr;</button></div>
+        </div>
+      </div>
+      <div class="gb-strip mt-6" role="group" aria-label="Assembly steps"><button type="button" class="gb-t" data-src="assets/images/gearbox/00-parts.jpg" data-t="Parts laid out" data-d="Everything for one joint before assembly: the NEMA 17 motor, two ring gears, base and cover plates, carriers, planet gears and hardware. The gray parts belong to the arm the gearbox bolts into." aria-label="Step 0: Parts laid out" aria-current="true"><img src="assets/images/gearbox/00-parts-thumb.jpg" alt="" width="320" height="180" loading="lazy"><span>00</span></button><button type="button" class="gb-t" data-src="assets/images/gearbox/01-planet-gear.jpg" data-t="Planet gear" data-d="An 18-tooth helical planet gear. It rides on two 3 x 9 x 4 mm bearings, one pressed into each end." aria-label="Step 1: Planet gear"><img src="assets/images/gearbox/01-planet-gear-thumb.jpg" alt="" width="320" height="180" loading="lazy"><span>01</span></button><button type="button" class="gb-t" data-src="assets/images/gearbox/02-carrier-sun-gear.jpg" data-t="Carrier-integrated sun gear" data-d="The stage 1 carrier and the stage 2 sun gear are printed as one piece. The bearing in the middle supports the sun gear that sits below it." aria-label="Step 2: Carrier-integrated sun gear"><img src="assets/images/gearbox/02-carrier-sun-gear-thumb.jpg" alt="" width="320" height="180" loading="lazy"><span>02</span></button><button type="button" class="gb-t" data-src="assets/images/gearbox/03-first-planet-gear.jpg" data-t="First planet gear on" data-d="Each planet gear is held to the carrier with an M3 x 18 mm screw and a nut." aria-label="Step 3: First planet gear on"><img src="assets/images/gearbox/03-first-planet-gear-thumb.jpg" alt="" width="320" height="180" loading="lazy"><span>03</span></button><button type="button" class="gb-t" data-src="assets/images/gearbox/04-three-planet-gears.jpg" data-t="All three planet gears" data-d="Three planets share the load around the sun gear. That completes the stage 1 gear pack." aria-label="Step 4: All three planet gears"><img src="assets/images/gearbox/04-three-planet-gears-thumb.jpg" alt="" width="320" height="180" loading="lazy"><span>04</span></button><button type="button" class="gb-t" data-src="assets/images/gearbox/05-gear-packs-stage-1-and-2.jpg" data-t="Gear packs, stages 1 and 2" data-d="The two gear packs meshed together. The sun gear on the stage 1 carrier turns the stage 2 planets." aria-label="Step 5: Gear packs, stages 1 and 2"><img src="assets/images/gearbox/05-gear-packs-stage-1-and-2-thumb.jpg" alt="" width="320" height="180" loading="lazy"><span>05</span></button><button type="button" class="gb-t" data-src="assets/images/gearbox/06-gear-packs-and-ring-gears.jpg" data-t="Gear packs and ring gears" data-d="Each pack slides into its own 48-tooth ring gear, which is also the outer housing." aria-label="Step 6: Gear packs and ring gears"><img src="assets/images/gearbox/06-gear-packs-and-ring-gears-thumb.jpg" alt="" width="320" height="180" loading="lazy"><span>06</span></button><button type="button" class="gb-t" data-src="assets/images/gearbox/07-ring-gears-closing.jpg" data-t="Closing the housing" data-d="The two stages come together. Every stage has the same footprint, which is what makes them stackable." aria-label="Step 7: Closing the housing"><img src="assets/images/gearbox/07-ring-gears-closing-thumb.jpg" alt="" width="320" height="180" loading="lazy"><span>07</span></button><button type="button" class="gb-t" data-src="assets/images/gearbox/08-stage-1-and-2-assembled.jpg" data-t="Stages 1 and 2 assembled" data-d="Both ring gears closed up, with the planets seated inside. Two 5:1 stages in a row give 25:1." aria-label="Step 8: Stages 1 and 2 assembled"><img src="assets/images/gearbox/08-stage-1-and-2-assembled-thumb.jpg" alt="" width="320" height="180" loading="lazy"><span>08</span></button><button type="button" class="gb-t" data-src="assets/images/gearbox/09-output-shaft-and-cover.jpg" data-t="Output shaft and cover plate" data-d="The stage 2 carrier doubles as the output shaft. Three long screws hold the stack together, and the four brass inserts are where the next part of the arm bolts on." aria-label="Step 9: Output shaft and cover plate"><img src="assets/images/gearbox/09-output-shaft-and-cover-thumb.jpg" alt="" width="320" height="180" loading="lazy"><span>09</span></button><button type="button" class="gb-t" data-src="assets/images/gearbox/10-two-stage-gearbox.jpg" data-t="Two-stage gearbox" data-d="The finished gearbox mounted on its motor." aria-label="Step 10: Two-stage gearbox"><img src="assets/images/gearbox/10-two-stage-gearbox-thumb.jpg" alt="" width="320" height="180" loading="lazy"><span>10</span></button><button type="button" class="gb-t" data-src="assets/images/gearbox/11-two-stage-gearbox-on-motor.jpg" data-t="Ready for the arm" data-d="Motor and gearbox as one unit, small enough to hold in one hand." aria-label="Step 11: Ready for the arm"><img src="assets/images/gearbox/11-two-stage-gearbox-on-motor-thumb.jpg" alt="" width="320" height="180" loading="lazy"><span>11</span></button></div>
     </div>
   </div>
 </section>
@@ -791,13 +862,15 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
 
   <div class="mt-24 md:mt-40 border-t border-line pt-10 grid md:grid-cols-12 gap-8">
     <div class="md:col-span-5">
-      <p class="font-mono text-xs text-orange">2025</p>
+      <p class="font-mono text-xs text-orange">2025 TO 2026</p>
       <h3 class="mt-3 text-3xl font-bold tracking-tight text-white">Industry sponsorships &amp; equipment</h3>
     </div>
     <ul class="md:col-span-6 md:col-start-7 text-lg space-y-3">
       <li><span class="text-white font-semibold">SUNLU:</span> <span class="text-ink">PA6-CF and PA12-CF nylon</span></li>
       <li><span class="text-white font-semibold">AMOLEN:</span> <span class="text-ink">PLA Carbon Fiber &amp; High-Speed PLA</span></li>
       <li><span class="text-white font-semibold">ANYCUBIC:</span> <span class="text-ink">Kobra S1 Combo enclosed 3D printer and spools of various materials</span></li>
+      <li><span class="text-white font-semibold">Simply Bearings:</span> <span class="text-ink">bearings for the 6-DOF robotic arm</span></li>
+      <li><span class="text-white font-semibold">StepperOnline:</span> <span class="text-ink">NEMA 17 stepper motors for the 6-DOF robotic arm</span></li>
     </ul>
   </div>
 
@@ -1334,6 +1407,24 @@ var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isInterse
     document.querySelectorAll(sel).forEach(function(n,i){if(n.classList.contains('rv'))return;n.classList.add('rv');n.dataset.d=(i%5)*80;io.observe(n)})});
 })();
 </script>
+<script>
+(function(){
+  var T=[].slice.call(document.querySelectorAll('#gearbox-build .gb-t')),strip=document.querySelector('#gearbox-build .gb-strip'),$=function(i){return document.getElementById(i)},cur=0;
+  if(!T.length)return;
+  function pre(i){new Image().src=T[(i+T.length)%T.length].dataset.src}
+  function show(i){
+    cur=(i+T.length)%T.length;var b=T[cur],im=$('gb-img');
+    im.src=b.dataset.src;im.alt=b.dataset.t;$('gb-title').textContent=b.dataset.t;$('gb-desc').textContent=b.dataset.d;
+    $('gb-n').textContent=('0'+cur).slice(-2)+' / '+(T.length-1);
+    T.forEach(function(x,j){if(j===cur)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')});
+    strip.scrollLeft=b.offsetLeft-strip.offsetLeft-strip.clientWidth/2+b.offsetWidth/2;
+    pre(cur+1);
+  }
+  T.forEach(function(b,i){b.addEventListener('click',function(){show(i)})});
+  $('gb-prev').addEventListener('click',function(){show(cur-1)});
+  $('gb-next').addEventListener('click',function(){show(cur+1)});
+})();
+</script>
 <div id="models-modal" role="dialog" aria-modal="true" aria-labelledby="models-title">
   <div class="mbox">
     <div class="ustripe" aria-hidden="true"></div>
@@ -1381,6 +1472,58 @@ var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isInterse
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeM()});
 })();
 </script>
+<div id="com-modal" role="dialog" aria-modal="true" aria-labelledby="com-title">
+  <div class="cbox">
+    <div class="ustripe" aria-hidden="true"></div>
+    <div class="chead"><div><p>[ CURRENT BUILD ]</p><h3 id="com-title">Bill of materials</h3></div><button type="button" id="com-close">CLOSE [ESC]</button></div>
+    <div class="stats" id="com-stats"></div>
+    <div class="tools"><button type="button" class="chip on" data-g="">ALL</button><button type="button" class="chip" data-g="Printed Parts">PRINTED</button><button type="button" class="chip" data-g="Purchased Parts">PURCHASED</button><input id="com-q" type="search" placeholder="Search parts..." aria-label="Search parts" autocomplete="off"></div>
+    <div class="cwrap"><table><thead><tr><th>PART</th><th>SIZE</th><th>STATUS</th><th class="n">QTY</th><th class="n">UNIT</th><th class="n">TOTAL</th></tr></thead><tbody id="com-body"></tbody></table><div class="empty" id="com-empty" hidden>No parts match.</div></div>
+    <div class="cfoot">Printed parts are costed by weight at an assumed $30/kg of PLA-CF. A dash means no price or weight yet.</div>
+  </div>
+</div>
+<script type="application/json" id="com-data">{"value":531.27,"mine":145.91,"lines":96,"printed":63,"toprint":80,"sections":[{"title":"Arm base","group":"Printed Parts","rows":[{"n":1,"part":"Arm base plate","cat":"Printed","status":"Not yet printed","qty":1,"unit":null,"total":0,"size":null},{"n":2,"part":"Arm base","cat":"Printed","status":"Not yet printed","qty":1,"unit":null,"total":0,"size":null},{"n":3,"part":"Arm base electronics plate","cat":"Printed","status":"Not yet printed","qty":1,"unit":null,"total":0,"size":null}]},{"title":"Joint 1","group":"Printed Parts","rows":[{"n":4,"part":"Gearbox base joint 1","cat":"Printed","status":"Printed","qty":1,"unit":0.21,"total":0.21,"size":null},{"n":5,"part":"Gear ring stage 1 joint 1","cat":"Printed","status":"Printed","qty":1,"unit":0.51,"total":0.51,"size":null},{"n":6,"part":"Gear ring stage 2 joint 1","cat":"Printed","status":"Printed","qty":1,"unit":0.51,"total":0.51,"size":null},{"n":7,"part":"Gearbox cover plate joint 1","cat":"Printed","status":"Printed","qty":1,"unit":0.12,"total":0.12,"size":null},{"n":8,"part":"Planet gears","cat":"Printed","status":"Printed","qty":6,"unit":0.06,"total":0.36,"size":null},{"n":9,"part":"Sun gear","cat":"Printed","status":"Reprint needed","qty":1,"unit":0.03,"total":0.03,"size":null},{"n":10,"part":"Carrier-integrated sun gear joint 1","cat":"Printed","status":"Printed","qty":1,"unit":0.09,"total":0.09,"size":null},{"n":11,"part":"Carrier-integrated output shaft joint 1","cat":"Printed","status":"Printed","qty":1,"unit":0.06,"total":0.06,"size":null},{"n":12,"part":"Joint 1 gearbox to joint 2 adapter","cat":"Printed","status":"Printed","qty":1,"unit":null,"total":0,"size":null}]},{"title":"Joint 2","group":"Printed Parts","rows":[{"n":13,"part":"Gearbox base joint 2","cat":"Printed","status":"Printed","qty":1,"unit":0.18,"total":0.18,"size":null},{"n":14,"part":"Gear ring stage 1 joint 2","cat":"Printed","status":"Printed","qty":1,"unit":0.51,"total":0.51,"size":null},{"n":15,"part":"Gear ring stage 2 joint 2","cat":"Printed","status":"Printed","qty":1,"unit":0.51,"total":0.51,"size":null},{"n":16,"part":"Gearbox cover plate joint 2","cat":"Printed","status":"Printed","qty":1,"unit":0.12,"total":0.12,"size":null},{"n":17,"part":"Planet gears","cat":"Printed","status":"Printed","qty":6,"unit":0.06,"total":0.36,"size":null},{"n":18,"part":"Sun gear","cat":"Printed","status":"Reprint needed","qty":1,"unit":0.03,"total":0.03,"size":null},{"n":19,"part":"Carrier-integrated sun gear joint 2","cat":"Printed","status":"Printed","qty":1,"unit":0.09,"total":0.09,"size":null},{"n":20,"part":"Carrier-integrated output shaft joint 2","cat":"Printed","status":"Printed","qty":1,"unit":0.06,"total":0.06,"size":null},{"n":21,"part":"Joint 2 gearbox adapter","cat":"Printed","status":"Not yet printed","qty":1,"unit":0.18,"total":0.18,"size":null},{"n":22,"part":"Joint 2 link","cat":"Printed","status":"Not yet printed","qty":1,"unit":null,"total":0,"size":null},{"n":23,"part":"Joint 2 link cover","cat":"Printed","status":"Printed","qty":1,"unit":0.18,"total":0.18,"size":null},{"n":24,"part":"Encoder holder joint 2","cat":"Printed","status":"Not yet printed","qty":1,"unit":null,"total":0,"size":null}]},{"title":"Joint 3","group":"Printed Parts","rows":[{"n":25,"part":"Gearbox base joint 3","cat":"Printed","status":"Printed","qty":1,"unit":0.18,"total":0.18,"size":null},{"n":26,"part":"Gear ring stage 1 joint 3","cat":"Printed","status":"Printed","qty":1,"unit":0.51,"total":0.51,"size":null},{"n":27,"part":"Gear ring stage 2 joint 3","cat":"Printed","status":"Printed","qty":1,"unit":0.51,"total":0.51,"size":null},{"n":28,"part":"Gearbox cover plate joint 3","cat":"Printed","status":"Printed","qty":1,"unit":0.12,"total":0.12,"size":null},{"n":29,"part":"Planet gears","cat":"Printed","status":"Printed","qty":6,"unit":0.06,"total":0.36,"size":null},{"n":30,"part":"Sun gear","cat":"Printed","status":"Reprint needed","qty":1,"unit":0.03,"total":0.03,"size":null},{"n":31,"part":"Carrier-integrated sun gear joint 3","cat":"Printed","status":"Printed","qty":1,"unit":0.09,"total":0.09,"size":null},{"n":32,"part":"Carrier-integrated output shaft joint 3","cat":"Printed","status":"Printed","qty":1,"unit":0.06,"total":0.06,"size":null},{"n":33,"part":"Joint 3 gearbox adapter","cat":"Printed","status":"Printed","qty":1,"unit":0.24,"total":0.24,"size":null},{"n":34,"part":"Joint 3 link","cat":"Printed","status":"Not yet printed","qty":1,"unit":null,"total":0,"size":null},{"n":35,"part":"Joint 3 link cover","cat":"Printed","status":"Printed","qty":1,"unit":0.18,"total":0.18,"size":null},{"n":36,"part":"Encoder holder joint 3","cat":"Printed","status":"Not yet printed","qty":1,"unit":null,"total":0,"size":null}]},{"title":"Joint 4","group":"Printed Parts","rows":[{"n":37,"part":"Gearbox base joint 4","cat":"Printed","status":"Printed","qty":1,"unit":0.18,"total":0.18,"size":null},{"n":38,"part":"Gear ring stage 1 joint 4","cat":"Printed","status":"Printed","qty":1,"unit":0.51,"total":0.51,"size":null},{"n":39,"part":"Gearbox cover plate joint 4","cat":"Printed","status":"Printed","qty":1,"unit":0.12,"total":0.12,"size":null},{"n":40,"part":"Planet gears","cat":"Printed","status":"Printed","qty":3,"unit":0.06,"total":0.18,"size":null},{"n":41,"part":"Sun gear","cat":"Printed","status":"Reprint needed","qty":1,"unit":0.03,"total":0.03,"size":null},{"n":42,"part":"Carrier-integrated output shaft joint 4","cat":"Printed","status":"Printed","qty":1,"unit":0.06,"total":0.06,"size":null},{"n":43,"part":"Joint 4 motor holder","cat":"Printed","status":"Not yet printed","qty":1,"unit":null,"total":0,"size":null},{"n":44,"part":"Joint 4 motor holder-to-joint 3 link","cat":"Printed","status":"Not yet printed","qty":1,"unit":null,"total":0,"size":null}]},{"title":"Joint 5","group":"Printed Parts","rows":[{"n":45,"part":"Gearbox base joint 5","cat":"Printed","status":"Printed","qty":1,"unit":0.18,"total":0.18,"size":null},{"n":46,"part":"Gear ring stage 1 joint 5","cat":"Printed","status":"Printed","qty":1,"unit":0.51,"total":0.51,"size":null},{"n":47,"part":"Gearbox cover plate joint 5","cat":"Printed","status":"Printed","qty":1,"unit":0.12,"total":0.12,"size":null},{"n":48,"part":"Planet gears","cat":"Printed","status":"Printed","qty":3,"unit":0.06,"total":0.18,"size":null},{"n":49,"part":"Sun gear","cat":"Printed","status":"Reprint needed","qty":1,"unit":0.03,"total":0.03,"size":null},{"n":50,"part":"Carrier-integrated output shaft joint 5","cat":"Printed","status":"Printed","qty":1,"unit":0.06,"total":0.06,"size":null},{"n":51,"part":"Joint 5 gearbox adapter","cat":"Printed","status":"Printed","qty":1,"unit":0.12,"total":0.12,"size":null},{"n":52,"part":"Joint 5-4 gearbox connector","cat":"Printed","status":"Printed","qty":1,"unit":0.39,"total":0.39,"size":null}]},{"title":"Joint 6","group":"Printed Parts","rows":[{"n":53,"part":"Gearbox base joint 6","cat":"Printed","status":"Printed","qty":1,"unit":0.18,"total":0.18,"size":null},{"n":54,"part":"Gear ring stage 1 joint 6","cat":"Printed","status":"Printed","qty":1,"unit":0.51,"total":0.51,"size":null},{"n":55,"part":"Gearbox cover plate joint 6","cat":"Printed","status":"Printed","qty":1,"unit":0.12,"total":0.12,"size":null},{"n":56,"part":"Planet gears","cat":"Printed","status":"Printed","qty":3,"unit":0.06,"total":0.18,"size":null},{"n":57,"part":"Sun gear","cat":"Printed","status":"Reprint needed","qty":1,"unit":0.03,"total":0.03,"size":null},{"n":58,"part":"Carrier-integrated output shaft joint 6","cat":"Printed","status":"Printed","qty":1,"unit":0.06,"total":0.06,"size":null},{"n":59,"part":"Joint 6 motor holder","cat":"Printed","status":"Not yet printed","qty":1,"unit":null,"total":0,"size":null}]},{"title":"Screws","group":"Purchased Parts","rows":[{"n":60,"part":"Joint 1 to arm base assembly screw M3x6mm","cat":"Screws","status":"Bought","qty":6,"unit":0.0364,"total":0.2184,"size":"M3x6"},{"n":61,"part":"Gearbox-motor screws M3x8mm","cat":"Screws","status":"Bought","qty":24,"unit":0.0368,"total":0.8832,"size":"M3x8"},{"n":62,"part":"Carrier-planet gear screws M3x18mm","cat":"Screws","status":"Bought","qty":27,"unit":0.0538,"total":1.4526,"size":"M3x18"},{"n":63,"part":"Output shaft-link assembly screw M3x16mm","cat":"Screws","status":"Bought","qty":24,"unit":0.0528,"total":1.2672,"size":"M3x16"},{"n":64,"part":"Single-stage gearbox assembly screw M3x30mm","cat":"Screws","status":"Bought","qty":3,"unit":0.0698,"total":0.2094,"size":"M3x30"},{"n":65,"part":"Single-stage gearbox-arm assembly screw M3x35mm","cat":"Screws","status":"Bought","qty":6,"unit":0.0784,"total":0.4704,"size":"M3x35"},{"n":66,"part":"Two-stage gearbox assembly screw M3x55mm","cat":"Screws","status":"Bought","qty":9,"unit":0.153,"total":1.377,"size":"M3x55"},{"n":67,"part":"Joint-to-link assembly screw M3x6mm","cat":"Screws","status":"Bought","qty":17,"unit":0.0364,"total":0.6188,"size":"M3x6"},{"n":68,"part":"Encoder-support assembly screw M3x6mm","cat":"Screws","status":"Bought","qty":12,"unit":0.0364,"total":0.4368,"size":"M3x6"},{"n":69,"part":"Joint-to-joint adapter screw M3x6mm","cat":"Screws","status":"Bought","qty":8,"unit":0.0364,"total":0.2912,"size":"M3x6"},{"n":70,"part":"Arm base electronics base assembly screw M3x6mm","cat":"Screws","status":"Bought","qty":4,"unit":0.0364,"total":0.1456,"size":"M3x6"},{"n":71,"part":"Arm base plate to arm base assembly screw M4x8mm","cat":"Screws","status":"Bought","qty":4,"unit":0.0368,"total":0.1472,"size":"M4x8"},{"n":72,"part":"PCB mount screws M3x6mm","cat":"Screws","status":"Bought","qty":3,"unit":0.0364,"total":0.1092,"size":"M3x6"}]},{"title":"Heat inserts","group":"Purchased Parts","rows":[{"n":73,"part":"Arm base plate-to-arm base heat insert M4x6mm","cat":"Heat inserts","status":"Bought","qty":4,"unit":null,"total":0,"size":"M4x6"},{"n":74,"part":"Arm base-to-electronics plate heat insert M3x3mm","cat":"Heat inserts","status":"Bought","qty":4,"unit":0.0478,"total":0.1912,"size":"M3x3"},{"n":75,"part":"PCB mount heat inserts M3x4mm","cat":"Heat inserts","status":"Bought","qty":3,"unit":0.0538,"total":0.1614,"size":"M3x4"},{"n":76,"part":"Arm-to-arm base mount M4x5mm","cat":"Heat inserts","status":"Bought","qty":6,"unit":null,"total":0,"size":"M4x5"},{"n":77,"part":"Planetary gear assembly heat insert M3x4mm","cat":"Heat inserts","status":"Bought","qty":12,"unit":0.0538,"total":0.6456,"size":"M3x4"},{"n":78,"part":"Output shaft-link heat inserts M3x4mm","cat":"Heat inserts","status":"Bought","qty":24,"unit":0.0538,"total":1.2912,"size":"M3x4"},{"n":79,"part":"Gearbox-to-arm adapter heat insert M3x4mm","cat":"Heat inserts","status":"Bought","qty":8,"unit":0.0538,"total":0.4304,"size":"M3x4"},{"n":80,"part":"Arm adapter-to-link heat inserts M3x4mm","cat":"Heat inserts","status":"Bought","qty":18,"unit":0.0538,"total":0.9684,"size":"M3x4"},{"n":81,"part":"Gearbox-to-arm motor holder heat inserts M3x4mm","cat":"Heat inserts","status":"Bought","qty":6,"unit":0.0538,"total":0.3228,"size":"M3x4"}]},{"title":"Nuts","group":"Purchased Parts","rows":[{"n":82,"part":"Encoder-support assembly nuts M3","cat":"Nuts","status":"Bought","qty":10,"unit":0.04,"total":0.4,"size":"M3"},{"n":83,"part":"Carrier-planet gear nuts M3","cat":"Nuts","status":"Bought","qty":27,"unit":0.04,"total":1.08,"size":"M3"}]},{"title":"Bearings","group":"Purchased Parts","rows":[{"n":84,"part":"61806-2RS1-EU bearing 30x42x7mm","cat":"Bearings","status":"Sponsored","qty":6,"unit":8.37,"total":50.22,"size":"30x42x7"},{"n":85,"part":"61704-2RS-EU bearing 20x27x4mm","cat":"Bearings","status":"Sponsored","qty":6,"unit":5.62,"total":33.72,"size":"20x27x4"},{"n":86,"part":"MR85-2Z-EU bearing 5x8x2.5mm","cat":"Bearings","status":"Sponsored","qty":9,"unit":3.56,"total":32.04,"size":"5x8x2.5"},{"n":87,"part":"MR93-2Z-MB bearing 3x9x4mm","cat":"Bearings","status":"Sponsored","qty":54,"unit":4.47,"total":241.38,"size":"3x9x4"}]},{"title":"Actuators","group":"Purchased Parts","rows":[{"n":88,"part":"NEMA 17 stepper 1.8 Deg 42x42x60mm","cat":"Motors","status":"Bought","qty":1,"unit":17.51,"total":17.51,"size":"42x42x60"},{"n":89,"part":"NEMA 17 stepper 1.8 Deg 42x42x48mm","cat":"Motors","status":"Bought","qty":2,"unit":13.09,"total":26.18,"size":"42x42x48"},{"n":90,"part":"NEMA 17 stepper 1.8 Deg 42x42x34mm","cat":"Motors","status":"Bought","qty":1,"unit":12.39,"total":12.39,"size":"42x42x34"},{"n":91,"part":"NEMA 17 stepper 1.8 Deg 42x42x25mm","cat":"Motors","status":"Bought","qty":2,"unit":11.66,"total":23.32,"size":"42x42x25"}]},{"title":"Electronics","group":"Purchased Parts","rows":[{"n":92,"part":"AS5600 Magnetic encoder","cat":"Electronics","status":"Bought","qty":6,"unit":0.74,"total":4.44,"size":null},{"n":93,"part":"TMC2209 Stepper driver module","cat":"Electronics","status":"Bought","qty":6,"unit":3.26,"total":19.56,"size":null},{"n":94,"part":"Arduino Mega Pro 2560","cat":"Electronics","status":"Bought","qty":1,"unit":19.25,"total":19.25,"size":null},{"n":95,"part":"Main PCB (with female headers)","cat":"Electronics","status":"To buy","qty":1,"unit":null,"total":0,"size":null},{"n":96,"part":"44W Universal Power Supply Adapter 12V 5V 10A 12A AC/DC Converter","cat":"Electronics","status":"Own","qty":1,"unit":28,"total":28,"size":null}]},{"title":"New parts","group":"Purchased Parts","rows":[]}]}</script>
+<script>
+(function(){
+  var modal=document.getElementById('com-modal'),btn=document.getElementById('com-btn'),close=document.getElementById('com-close'),
+      body=document.getElementById('com-body'),empty=document.getElementById('com-empty'),q=document.getElementById('com-q'),stats=document.getElementById('com-stats');
+  if(!modal||!btn)return;
+  var D=JSON.parse(document.getElementById('com-data').textContent),group='',built=false;
+  var cls={Bought:'s-done',Printed:'s-done',Assembled:'s-done',Printing:'s-prog',Ordered:'s-prog','To buy':'s-todo','Not yet printed':'s-todo',Sponsored:'s-free',Own:'s-free','Reprint needed':'s-bad'};
+  function money(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function unit(x){if(x==null)return '\u2013';var s=String(+x.toFixed(4)),d=(s.split('.')[1]||'').length;return '$'+(+s).toFixed(Math.max(2,d))}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function buildStats(){
+    [['TOTAL VALUE',money(D.value)],['MY COST',money(D.mine)],['PARTS LINES',D.lines],['PARTS PRINTED',D.printed+' / '+D.toprint]].forEach(function(s){
+      var d=el('div','stat');d.appendChild(el('b',null,s[0]));d.appendChild(el('span',null,s[1]));stats.appendChild(d)});
+  }
+  function render(){
+    var t=q.value.trim().toLowerCase(),shown=0;body.textContent='';
+    D.sections.forEach(function(s){
+      if(group&&s.group!==group)return;
+      var rows=s.rows.filter(function(r){return !t||(r.part+' '+(r.size||'')+' '+(r.status||'')+' '+(r.note||'')).toLowerCase().indexOf(t)>-1});
+      if(!rows.length)return;
+      var tr=el('tr','sec'),td=el('td',null,s.title.toUpperCase());td.colSpan=6;td.appendChild(el('small',null,rows.length+(rows.length===1?' line':' lines')));tr.appendChild(td);body.appendChild(tr);
+      rows.forEach(function(r){
+        var tr=el('tr'),nm=el('td','nm',r.part);if(r.note)nm.appendChild(el('small',null,r.note));tr.appendChild(nm);
+        tr.appendChild(el('td','m',r.size||'\u2013'));
+        var st=el('td'),p=r.status?el('span','pill2 '+(cls[r.status]||'s-todo'),r.status):el('span','m','\u2013');st.appendChild(p);tr.appendChild(st);
+        tr.appendChild(el('td','n',r.qty==null?'\u2013':r.qty));tr.appendChild(el('td','n',unit(r.unit)));
+        tr.appendChild(el('td','n',r.total?money(r.total):'\u2013'));body.appendChild(tr);shown++;
+      });
+    });
+    empty.hidden=shown>0;
+  }
+  function open(){if(!built){buildStats();render();built=true}modal.classList.add('open');document.body.style.overflow='hidden';close.focus()}
+  function shut(){modal.classList.remove('open');document.body.style.overflow='';btn.focus()}
+  btn.addEventListener('click',open);close.addEventListener('click',shut);
+  modal.addEventListener('click',function(e){if(e.target===modal)shut()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))shut()});
+  q.addEventListener('input',render);
+  modal.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+    modal.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');group=c.dataset.g;render()})});
+})();
+</script>
 <div id="uc-modal" role="dialog" aria-modal="true" aria-labelledby="uc-title">
   <div class="ubox">
     <div class="ustripe" aria-hidden="true"></div>
@@ -1398,8 +1541,7 @@ var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isInterse
 <script>
 (function(){
   var modal=document.getElementById('uc-modal'),title=document.getElementById('uc-title'),msg=document.getElementById('uc-msg'),close=document.getElementById('uc-close'),last=null;
-  var T={COM:'The COM section is still being put together. It will be added once the links and joints are finished.',
-         STLs:'The STL files will be posted here once the design is finalized and every part has been printed and tested.',
+  var T={STLs:'The STL files will be posted here once the design is finalized and every part has been printed and tested.',
          Documentation:'The documentation is being written alongside the build. It will be posted here as the arm comes together.'};
   function openM(k,btn){last=btn;title.textContent=k;msg.textContent=T[k];modal.classList.add('open');document.body.style.overflow='hidden';close.focus()}
   function closeM(){modal.classList.remove('open');document.body.style.overflow='';if(last)last.focus()}
