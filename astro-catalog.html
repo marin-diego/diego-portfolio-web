@@ -6,19 +6,26 @@
 <title>Astrophotography Catalog | Diego Marin</title>
 <meta name="description" content="Astrophotography by Diego Marin: Moon, planets and deep sky, with technique, frame counts and processing notes.">
 <meta name="theme-color" content="#111114">
+<link rel="canonical" href="https://diegomarin.dev/astro-catalog.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Diego Marin">
+<meta property="og:url" content="https://diegomarin.dev/astro-catalog.html">
+<meta property="og:title" content="Astrophotography Catalog | Diego Marin">
+<meta property="og:description" content="Astrophotography by Diego Marin: Moon, planets and deep sky, with technique, frame counts and processing notes.">
+<meta property="og:image" content="https://diegomarin.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Diego Marin: Print. Test. Fly.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = { theme: { extend: {
-    fontFamily: { sans: ['"Instrument Sans"','system-ui','sans-serif'], mono: ['"IBM Plex Mono"','ui-monospace','monospace'] },
-    colors: Object.fromEntries(['bg','panel','line','alt','ink','mute','orange'].map(k=>[k,`rgb(var(--${k}) / <alpha-value>)`]))
-  } } }
-</script>
 <style>
   :root{--bg:17 17 20;--panel:27 27 31;--line:46 46 52;--alt:21 21 24;--ink:242 242 244;--mute:163 163 173;--orange:255 85 0}
-  html[data-theme=light]{--bg:248 247 244;--panel:255 255 255;--line:226 224 218;--alt:241 239 234;--ink:24 24 27;--mute:96 96 104;--orange:217 72 0}
+  html[data-theme=light]{--bg:248 247 244;--panel:255 255 255;--line:226 224 218;--alt:241 239 234;--ink:24 24 27;--mute:96 96 104;--orange:194 63 0}
   html[data-theme=light] .text-white{color:rgb(var(--ink))}
   html{scroll-behavior:smooth;scroll-padding-top:5rem;background:rgb(var(--bg))}
   body{background:rgb(var(--bg));color:rgb(var(--ink))}
@@ -34,10 +41,14 @@
   a:focus-visible,button:focus-visible{outline:2px solid rgb(var(--orange));outline-offset:3px}
   #modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:1rem;overflow:auto}
   #modal.open{display:flex}
+  @media(max-width:767px){.chip,#theme-btn{min-height:40px;padding-inline:.9rem}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   #modal .box{background:rgb(var(--panel));border:1px solid rgb(var(--line));max-width:72rem;width:100%;max-height:92vh;overflow:auto}
   #modal img{position:relative;z-index:1;width:100%;max-height:80vh;object-fit:contain;background:#000;display:block}
 </style>
 <style>h1,h2,h3,h4{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif}</style>
+<!-- Tailwind, precompiled; keep this last in <head>. To rebuild, see tailwind.config.js -->
+<link rel="stylesheet" href="assets/css/tailwind.css">
 </head>
 <body class="font-sans antialiased">
 <header class="sticky top-0 z-50 bg-bg/85 backdrop-blur border-b border-line">
@@ -52,13 +63,13 @@
 <main class="max-w-7xl mx-auto px-6 md:px-10 pt-16 pb-24">
   <p class="font-mono text-xs text-orange">[ ASTROPHOTOGRAPHY ]</p>
   <h1 class="h-sec font-bold text-white mt-4">Catalog</h1>
-  <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink/90">Everything I've captured, moon, planets, and deep sky.</p>
+  <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink/90">Everything I've captured: the Moon, planets, and deep sky.</p>
   <div class="mt-10 flex flex-wrap gap-2" id="filters" role="group" aria-label="Filter by target"></div>
-  <p id="count" class="mt-4 font-mono text-[11px] text-mute"></p>
+  <p id="count" role="status" class="mt-4 font-mono text-[11px] text-mute"></p>
   <div id="catalog"></div>
 </main>
 <footer class="border-t border-line"><div class="max-w-7xl mx-auto px-6 md:px-10 py-8 font-mono text-xs text-mute flex justify-between"><span>DIEGO MARIN // LOS ANGELES</span><span>&copy; 2026</span></div></footer>
-<div id="modal" role="dialog" aria-modal="true" aria-label="Photo details"><div class="box"></div></div>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="box"></div></div>
 <script>
 /* ==========================================================
    CATALOG DATA: edit here.
@@ -67,6 +78,9 @@
      doesn't matter.
    - To add a year, just add entries with a date in that year.
    - Photos live in assets/astro-catalog/
+   - Optional: a small copy (about 700px) with the same file name in
+     assets/astro-catalog/thumbs/ makes the grid load fast. If it's missing,
+     the grid just uses the full photo.
    ========================================================== */
 const EXTS = ['jpg','jpeg','png','webp'];   // the page tries each of these for every image id
 const PIPP = 'Frames were processed in PIPP, stacked in AutoStakkert!, and edited with RegiStax 6';
@@ -243,7 +257,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const fmt = d => { const [y, m, day] = d.split('-').map(Number); return MONTHS[m - 1] + ' ' + day + ', ' + y; };
 const tileTitle = e => e.title.replace(/\s+\d+$/, '');   // grid view hides the trailing number; the popup keeps it
 const catOf = e => /moon/i.test(e.title) ? 'Moon' : /saturn|jupiter|mars|venus|mercury|uranus|neptune/i.test(e.title) ? 'Planets' : 'Deep sky';
-const candidates = e => [e.id, ...(e.alt || [])].flatMap(n => EXTS.map(x => 'assets/astro-catalog/' + n + '.' + x));
+const names = e => [e.id, ...(e.alt || [])];
+const full = e => names(e).flatMap(n => EXTS.map(x => 'assets/astro-catalog/' + n + '.' + x));
+const candidates = (e, big) => big ? full(e) : [...names(e).map(n => 'assets/astro-catalog/thumbs/' + n + '.jpg'), ...full(e)];
 function tryNext(img) {
   const list = JSON.parse(img.dataset.list), i = Number(img.dataset.i) + 1;
   if (i >= list.length) { img.remove(); return; }
@@ -251,7 +267,7 @@ function tryNext(img) {
 }
 window.tryNext = tryNext;
 const sorted = [...ENTRIES].sort((a, b) => b.date.localeCompare(a.date));
-const img = (e, big) => '<img data-list=\'' + esc(JSON.stringify(candidates(e))).replace(/\'/g, '&#39;') + '\' data-i="0" src="' + esc(candidates(e)[0]) + '" alt="' + esc(e.title + ', ' + fmt(e.date)) + '"' + (big ? '' : ' loading="lazy"') + ' onerror="tryNext(this)">';
+const img = (e, big) => '<img data-list=\'' + esc(JSON.stringify(candidates(e, big))).replace(/\'/g, '&#39;') + '\' data-i="0" src="' + esc(candidates(e, big)[0]) + '" alt="' + esc(e.title + ', ' + fmt(e.date)) + '"' + (big ? '' : ' loading="lazy" decoding="async"') + ' onerror="tryNext(this)">';
 let filter = 'All';
 function render() {
   const list = sorted.filter(e => filter === 'All' || catOf(e) === filter);
@@ -263,22 +279,30 @@ function render() {
     '</div></section>').join('') : '<p class="mt-12 text-mute">Nothing here yet.</p>';
 }
 const fl = document.getElementById('filters');
-fl.innerHTML = ['All', 'Moon', 'Planets', 'Deep sky'].map(c => '<button type="button" class="pill chip" aria-pressed="' + (c === 'All') + '">' + c.toUpperCase() + '</button>').join('');
+fl.innerHTML = ['All', 'Moon', 'Planets', 'Deep sky'].filter(c => c === 'All' || ENTRIES.some(e => catOf(e) === c)).map(c => '<button type="button" class="pill chip" aria-pressed="' + (c === 'All') + '">' + c.toUpperCase() + '</button>').join('');
 fl.addEventListener('click', ev => {
   const b = ev.target.closest('.chip'); if (!b) return;
   filter = b.textContent === 'ALL' ? 'All' : b.textContent === 'DEEP SKY' ? 'Deep sky' : b.textContent[0] + b.textContent.slice(1).toLowerCase();
   fl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); render();
 });
+let opener = null;
 const modal = document.getElementById('modal'), box = modal.querySelector('.box');
 document.getElementById('catalog').addEventListener('click', ev => {
   const t = ev.target.closest('.tile'); if (!t) return;
   const e = ENTRIES.find(x => x.id === t.dataset.id);
-  box.innerHTML = '<div class="grid md:grid-cols-12"><div class="md:col-span-8 bg-black relative min-h-[14rem]"><span class="ph">[ ' + esc(e.title) + ' ]</span>' + img(e, true) + '</div><div class="md:col-span-4 p-6 flex flex-col"><button type="button" id="close" class="self-end font-mono text-xs text-mute hover:text-orange">CLOSE [ESC]</button><p class="mt-2 font-mono text-xs text-orange">' + fmt(e.date) + '</p><h3 class="mt-2 text-2xl font-bold text-white">' + esc(e.title) + '</h3><p class="mt-4 leading-relaxed text-ink">' + esc(e.notes) + '</p><div class="mt-6 flex flex-wrap gap-2">' + e.tags.map(g => '<span class="pill">[ <span class="text-mute">' + esc(g[0].toUpperCase()) + ':</span> ' + esc(g[1].toUpperCase()) + ' ]</span>').join('') + '</div></div></div>';
-  modal.classList.add('open'); document.getElementById('close').focus();
+  box.innerHTML = '<div class="grid md:grid-cols-12"><div class="md:col-span-8 bg-black relative min-h-[14rem]"><span class="ph">[ ' + esc(e.title) + ' ]</span>' + img(e, true) + '</div><div class="md:col-span-4 p-6 flex flex-col"><button type="button" id="close" class="self-end p-3 -m-3 font-mono text-xs text-mute hover:text-orange">CLOSE [ESC]</button><p class="mt-2 font-mono text-xs text-orange">' + fmt(e.date) + '</p><h3 id="modal-title" class="mt-2 text-2xl font-bold text-white">' + esc(e.title) + '</h3><p class="mt-4 leading-relaxed text-ink">' + esc(e.notes) + '</p><div class="mt-6 flex flex-wrap gap-2">' + e.tags.map(g => '<span class="pill">[ <span class="text-mute">' + esc(g[0].toUpperCase()) + ':</span> ' + esc(g[1].toUpperCase()) + ' ]</span>').join('') + '</div></div></div>';
+  opener = t; modal.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('close').focus();
 });
-const closeM = () => modal.classList.remove('open');
+const closeM = () => {
+  if (!modal.classList.contains('open')) return;
+  modal.classList.remove('open'); document.body.style.overflow = '';
+  if (opener) opener.focus({ preventScroll: true });
+};
 modal.addEventListener('click', ev => { if (ev.target === modal || ev.target.id === 'close') closeM(); });
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeM(); });
+document.addEventListener('keydown', ev => { 
+  if (ev.key === 'Escape') closeM();
+  if (ev.key === 'Tab' && modal.classList.contains('open')) { ev.preventDefault(); document.getElementById('close').focus(); }   // the close button is the only control in the popup
+});
 const root = document.documentElement, tb = document.getElementById('theme-btn');
 const paint = () => tb.textContent = root.dataset.theme === 'light' ? 'DARK' : 'LIGHT';
 paint(); tb.onclick = () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('theme', root.dataset.theme) } catch (e) {} paint(); };

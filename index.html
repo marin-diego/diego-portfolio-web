@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diego Marin | Mechanical Engineering &amp; Hardware Systems</title>
 <meta name="description" content="Mechanical engineering student and co-founder of MAPC Technologies. Rockets, capsules, and robots I've designed, 3D printed, and tested.">
-<meta name="theme-color" content="#0A0A0C">
+<meta name="theme-color" content="#111114">
 <link rel="canonical" href="https://diegomarin.dev/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Diego Marin">
 <meta property="og:url" content="https://diegomarin.dev/">
@@ -22,23 +22,21 @@
 <meta name="twitter:title" content="Diego Marin | Mechanical Engineering &amp; Hardware Systems">
 <meta name="twitter:description" content="Mechanical engineering student and co-founder of MAPC Technologies. Rockets, capsules, and robots I've designed, 3D printed, and tested.">
 <meta name="twitter:image" content="https://diegomarin.dev/assets/og-image.png">
+<meta name="twitter:image:alt" content="Diego Marin: Print. Test. Fly.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Diego Marin","url":"https://diegomarin.dev/","image":"https://diegomarin.dev/assets/images/portrait.jpg",
+"description":"Mechanical engineering student at CSUN and co-founder of MAPC Technologies.",
+"affiliation":{"@type":"CollegeOrUniversity","name":"California State University, Northridge"},
+"alumniOf":{"@type":"HighSchool","name":"Grover Cleveland Charter High School"},
+"worksFor":{"@type":"Organization","name":"MAPC Technologies"},
+"address":{"@type":"PostalAddress","addressLocality":"Los Angeles","addressRegion":"CA","addressCountry":"US"},
+"knowsAbout":["Mechanical engineering","CAD","3D printing","Robotics","Aerospace","PCB design"],
+"sameAs":["https://www.linkedin.com/in/marin-diego","https://www.instagram.com/diego_mapc"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script>
-  const ALWAYS_ANIMATE = true;
-  const r = document.documentElement;
-  if (ALWAYS_ANIMATE) r.classList.add('force-motion');
-  if (ALWAYS_ANIMATE || !matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('js');
-</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: { extend: {
-      fontFamily: { sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'], mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'] },
-      colors: Object.fromEntries(['bg','panel','line','alt','ink','mute','orange'].map(k=>[k,`rgb(var(--${k}) / <alpha-value>)`]))
-    } }
-  }
-</script>
 <style>
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: rgb(var(--bg)); }
   body { background-color: rgb(var(--bg)); color: rgb(var(--ink));
@@ -64,7 +62,7 @@
 
   @keyframes pulse-dot { 0% { box-shadow: 0 0 0 0 rgba(255,85,0,.7); } 100% { box-shadow: 0 0 0 10px rgba(255,85,0,0); } }
   .dot { width: 8px; height: 8px; border-radius: 9999px; background: rgb(var(--orange)); animation: pulse-dot 1.6s infinite; }
-  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid rgb(var(--orange)); outline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid rgb(var(--orange)); outline-offset: 3px; }
   @keyframes marquee { to { transform: translateX(-50%); } }
   .marquee { animation: marquee 45s linear infinite; }
 
@@ -100,13 +98,13 @@
                    font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .06em; color: rgb(var(--ink)); }
   .wrong summary::-webkit-details-marker { display: none; }
   .wrong summary::after { content: "+"; color: rgb(var(--orange)); font-size: 15px; }
-  .wrong[open] summary::after { content: "\\2212"; }
+  .wrong[open] summary::after { content: "\2212"; }
   .wrong summary:hover { color: rgb(var(--orange)); }
   .wrong .wrong-body { padding: 0 .9rem .9rem; font-size: .95rem; line-height: 1.6; color: #C9C9CF; }
 </style>
 <style>
   :root{--bg:17 17 20;--panel:27 27 31;--line:46 46 52;--alt:21 21 24;--ink:242 242 244;--mute:163 163 173;--orange:255 85 0}
-  html[data-theme=light]{--bg:248 247 244;--panel:255 255 255;--line:226 224 218;--alt:241 239 234;--ink:24 24 27;--mute:96 96 104;--orange:217 72 0}
+  html[data-theme=light]{--bg:248 247 244;--panel:255 255 255;--line:226 224 218;--alt:241 239 234;--ink:24 24 27;--mute:96 96 104;--orange:194 63 0}
   html[data-theme=light] .text-white{color:rgb(var(--ink))}
   html[data-theme=light] .hover\:bg-white:hover{background:rgb(var(--ink))}
   body{background-image:none!important}
@@ -250,7 +248,7 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
   #models-modal.open{display:flex}
   #models-modal .mbox{background:rgb(var(--panel));border:1px solid rgb(var(--line));width:100%;max-width:64rem;max-height:94vh;overflow:auto}
   #models-modal model-viewer{width:100%;height:min(62vh,34rem);background:radial-gradient(circle at 50% 40%,rgb(var(--panel)) 0%,rgb(var(--alt)) 70%);--poster-color:transparent}
-  #models-modal .mtab{cursor:pointer}#models-modal .mtab[aria-selected=true]{border-color:rgb(var(--orange));color:rgb(var(--orange))}
+  #models-modal .mtab{cursor:pointer}#models-modal .mtab[aria-pressed=true]{border-color:rgb(var(--orange));color:rgb(var(--orange))}
   #uc-modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:1rem}
   #uc-modal.open{display:flex}
   #uc-modal .ubox{background:rgb(var(--panel));border:1px solid rgb(var(--line));width:100%;max-width:34rem;position:relative;overflow:hidden}
@@ -313,8 +311,45 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
   #com-modal .empty{padding:2rem 1.5rem;color:rgb(var(--mute));font:12px "IBM Plex Mono",monospace}
   @media(max-width:640px){#com-modal .stats{grid-template-columns:repeat(2,1fr)}#com-modal .stat:nth-child(2){border-right:0}#com-modal .stat:nth-child(-n+2){border-bottom:1px solid rgb(var(--line))}}
 </style>
+<style>
+/* mobile: keep the hero trajectory from widening the page, and drop its labels where they sit behind the text */
+#home{overflow-x:clip}
+@media(max-width:767px){.traj text{display:none}}
+/* phone menu opens over the page instead of pushing it down, so its links land on the right section */
+#mobile-menu{position:absolute;left:0;right:0;top:100%;border-bottom:1px solid rgb(var(--line));max-height:calc(100dvh - 4rem);overflow:auto}
+/* project rows on phones: "+" stays beside the title, status goes under it */
+@media(max-width:700px){
+  .pth{display:none}
+  .phead{row-gap:.7rem}
+  .pp{grid-column:3;grid-row:1}
+  .ps{display:block;grid-column:2;grid-row:2;justify-self:start;max-width:100%;white-space:normal}
+  .ps.empty{display:none}
+}
+/* section titles: room for descenders, which the gradient text was cutting off */
+.h-sec{padding-bottom:.2em;margin-bottom:-.2em}
+html[data-theme=light] .grad{background-image:linear-gradient(100deg,rgb(var(--orange)),#e8682a 45%,rgb(var(--orange)) 90%)}
+/* tap targets */
+#com-close,#models-close,#uc-close{padding:.8rem;margin:-.8rem;flex:none}
+@media(max-width:767px){#com-modal .chip{min-height:40px;padding-inline:.9rem}#com-q{min-height:40px;font-size:16px}#contact .space-y-3>p>a,#resume-toggle{display:inline-block;padding:.35rem 0}}
+/* light theme: status labels dark enough to read on white */
+html[data-theme=light] #com-modal .s-done{color:#1c7434;border-color:rgba(28,116,52,.45)}
+html[data-theme=light] #com-modal .s-prog{color:#1a5fb4;border-color:rgba(26,95,180,.45)}
+html[data-theme=light] #com-modal .s-free{color:#6b3fc4;border-color:rgba(107,63,196,.45)}
+html[data-theme=light] #com-modal .s-bad{color:#b3380f;border-color:rgba(179,56,15,.45)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .dot,.marquee,#home h1+p::after,.prow.open .pbody{animation:none}
+  .spot .img-slot img,.astro-hl img,.spot:hover,.btn:hover,.rv.in.card:hover,.rv.in.spot:hover{transform:none!important}
+}
+@media print{.rv,.wd,.grad{opacity:1!important;transform:none!important}}
+</style>
+<!-- Tailwind, precompiled. This file must stay LAST in <head> because it overrides some of the rules above.
+     If you use a Tailwind class that has no effect, rebuild it from the site folder:
+     npx tailwindcss@3.4.19 -o assets/css/tailwind.css --minify   (settings are in tailwind.config.js) -->
+<link rel="stylesheet" href="assets/css/tailwind.css">
 </head>
 <body class="font-sans antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:bg-orange focus:text-bg focus:px-4 focus:py-3 font-mono text-xs">Skip to content</a>
 
 <div id="progress" class="fixed top-0 left-0 h-[3px] w-full bg-orange z-[60] origin-left" style="transform:scaleX(0)"></div>
 
@@ -337,14 +372,14 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
     </ul>
     <div class="flex items-center gap-2 font-mono text-xs">
       <a href="#contact" id="nav-resume" class="border border-orange/60 text-orange px-2.5 py-1 hover:bg-orange hover:text-bg transition-colors">RESUME</a>
-      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden border border-line px-2.5 py-1">MENU</button>
+      <button id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden border border-line px-2.5 py-1">MENU</button>
       <button id="theme-btn" type="button" aria-label="Switch between dark and light theme" class="border border-line px-2.5 py-1 hover:border-orange hover:text-orange">LIGHT</button>
     </div>
   </nav>
   <div id="mobile-menu" class="md:hidden border-t border-line bg-bg" hidden><ul class="px-6 py-3 font-mono text-sm"><li><a href="#projects" class="block py-3 border-b border-line last:border-0 hover:text-orange">Projects</a></li><li><a href="#skills" class="block py-3 border-b border-line last:border-0 hover:text-orange">Skills</a></li><li><a href="#about" class="block py-3 border-b border-line last:border-0 hover:text-orange">About &amp; Honors</a></li><li><a href="#leadership" class="block py-3 border-b border-line last:border-0 hover:text-orange">Leadership &amp; Sponsorships</a></li><li><a href="#astrophotography" class="block py-3 border-b border-line last:border-0 hover:text-orange">Astrophotography</a></li><li><a href="#human" class="block py-3 border-b border-line last:border-0 hover:text-orange">Human Side</a></li><li><a href="recruiter.html" class="block py-3 border-b border-line last:border-0 hover:text-orange">One-page summary</a></li><li><a href="#contact" class="block py-3 border-b border-line last:border-0 hover:text-orange">Contact</a></li></ul></div>
 </header>
 
-<main>
+<main id="main" tabindex="-1" class="outline-none">
 
 <!-- ============ HERO ============ -->
 <section id="home" class="max-w-7xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-20">
@@ -385,24 +420,25 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
   </div>
 
   <!-- SPOTLIGHT GRID -->
-  <div class="mt-14 flex items-center justify-between font-mono text-xs"><span class="text-orange">[ FEATURED WORK ]</span><a href="#projects" class="text-mute hover:text-orange transition-colors">ALL PROJECTS &darr;</a></div>
+  <div class="mt-14 flex items-center justify-between font-mono text-xs"><h2 class="font-mono font-normal text-orange">[ FEATURED WORK ]</h2><a href="#projects" class="text-mute hover:text-orange transition-colors">ALL PROJECTS &darr;</a></div>
   <div class="mt-4 grid md:grid-cols-12 gap-5 items-stretch">
     <a href="#project-rover" class="spot group md:col-span-4 block">
-      <div class="img-slot aspect-[4/5]"><img src="assets/images/rover-detail.jpg" alt="NASA Perseverance Rover CAD Model" class="active"></div>
+      <!-- the -1100 files are small copies for these three cards; replace both sizes if you change a photo -->
+      <div class="img-slot aspect-[4/5]"><img loading="lazy" decoding="async" src="assets/images/rover-detail.jpg" srcset="assets/images/rover-detail-1100.jpg 1100w, assets/images/rover-detail.jpg 2000w" sizes="(min-width:1280px) 387px, (min-width:768px) 31vw, calc(100vw - 48px)" alt="Front view of the 3D-printed Perseverance rover model on concrete" class="active"></div>
       <div class="p-5">
         <p class="font-mono text-[11px] text-orange">ROBOTICS / MECHANICAL SUSPENSION</p>
         <h3 class="mt-1 text-xl font-bold text-white group-hover:text-orange transition-colors">NASA Perseverance Rover Model</h3>
       </div>
     </a>
     <a href="#project-humanoid" class="spot group md:col-span-4 block">
-      <div class="img-slot aspect-[3/4]"><img src="assets/images/humanoid-detail.jpg" alt="Humanoid" class="active"></div>
+      <div class="img-slot aspect-[3/4]"><img loading="lazy" decoding="async" src="assets/images/humanoid-detail.jpg" srcset="assets/images/humanoid-detail-1100.jpg 1100w, assets/images/humanoid-detail.jpg 2000w" sizes="(min-width:1280px) 387px, (min-width:768px) 31vw, calc(100vw - 48px)" alt="Close-up of the humanoid robot's head and camera" class="active"></div>
       <div class="p-5">
         <p class="font-mono text-[11px] text-orange">ROBOTICS / 20-DOF MECHANICAL DESIGN</p>
         <h3 class="mt-1 text-xl font-bold text-white group-hover:text-orange transition-colors">Humanoid Robot</h3>
       </div>
     </a>
     <a href="#project-lcc3" class="spot group md:col-span-4 block">
-      <div class="img-slot aspect-[4/5]"><img src="assets/images/lcc-3-1.jpg" alt="LCC-3" class="active"></div>
+      <div class="img-slot aspect-[4/5]"><img loading="lazy" decoding="async" src="assets/images/lcc-3-1.jpg" srcset="assets/images/lcc-3-1-1100.jpg 1100w, assets/images/lcc-3-1.jpg 1726w" sizes="(min-width:1280px) 387px, (min-width:768px) 31vw, calc(100vw - 48px)" alt="Ehécatl LCC-3 lifting off from a field at dusk" class="active"></div>
       <div class="p-5">
         <p class="font-mono text-[11px] text-orange">AEROSPACE / FLIGHT-TESTED HARDWARE</p>
         <h3 class="mt-1 text-xl font-bold text-white group-hover:text-orange transition-colors">Ehécatl LCC-3</h3>
@@ -429,7 +465,7 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
       <div class="mt-3 stage" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i><i></i></div>
       <div class="mt-3 grid grid-cols-2 md:grid-cols-4 gap-4"><div class="step done">01<b>GEARBOX</b>DONE</div><div class="step done">02<b>LINKS &amp; JOINTS</b>DESIGNED</div><div class="step done">03<b>ELECTRONICS</b>PARTS SOURCED</div><div class="step on">04<b>ASSEMBLY &amp; TESTS</b>IN PROGRESS</div><div class="step ">05<b>MAIN PCB DELIVERY</b>NEXT</div><div class="step ">06<b>ELECTRONICS INTEGRATION</b>UPCOMING</div><div class="step ">07<b>FULL-SYSTEM TESTING</b>UPCOMING</div></div>
       <div class="mt-8 flex flex-wrap gap-3"><button type="button" id="models-btn" class="inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>MODELS<span class="text-mute whitespace-nowrap">/ 2</span></button><button type="button" id="com-btn" class=" inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog">BOM<span class="text-mute whitespace-nowrap">/ 96</span></button><button type="button" class="uc-btn inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog" data-uc="STLs">STL'S</button><button type="button" class="uc-btn inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog" data-uc="Documentation">DOCUMENTATION</button></div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>MODELS<span class="text-mute whitespace-nowrap">/ 2</span></button><button type="button" id="com-btn" class=" inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog">BOM<span class="text-mute whitespace-nowrap">/ 96</span></button><button type="button" class="uc-btn inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog" data-uc="STLs">STLS</button><button type="button" class="uc-btn inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog" data-uc="Documentation">DOCUMENTATION</button></div>
     </div>
     <div class="md:col-span-5 viz p-6 md:p-8 flex flex-col justify-center">
       <svg viewBox="70 -60 1030 650" role="img" aria-label="Side-view line drawing of the six-axis robotic arm, slowly moving">
@@ -558,11 +594,11 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
     <article class="card grid md:grid-cols-12 mt-8" data-video="assets/videos/itzanma-iii.mp4" data-model="assets/models/itzanma-iii.glb">
       <div class="md:col-span-7 order-1">
         <div class="img-slot slideshow aspect-[16/10] md:aspect-auto md:h-full md:min-h-[26rem]">
-          <img src="assets/images/itzanma-III-1.jpg" alt="Itzanma III" class="active">
-          <img src="assets/images/itzanma-III-2.jpg" alt="Itzanma III">
-          <img src="assets/images/itzanma-III-3.jpg" alt="Itzanma III">
-          <img src="assets/images/itzanma-III-4.jpg" alt="Itzanma III">
-          <div class="slide-bars"><i class="on"></i><i></i><i></i><i></i></div>
+          <img loading="lazy" decoding="async" src="assets/images/itzanma-III-1.jpg" alt="Itzanma III on the test stand with sparks and flame under its base" class="active">
+          <img loading="lazy" decoding="async" src="assets/images/itzanma-III-2.jpg" alt="Itzanma III standing on its legs with the payload door open">
+          <img loading="lazy" decoding="async" src="assets/images/itzanma-III-3.jpg" alt="Inside Itzanma III: battery pack, wiring and gears">
+          <img loading="lazy" decoding="async" src="assets/images/itzanma-III-4.jpg" alt="Release mechanism inside Itzanma III, with two pivoting arms">
+          <div class="slide-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
         </div>
       </div>
       <div class="md:col-span-5 order-2 p-6 md:p-10 flex flex-col">
@@ -571,9 +607,7 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
         <p class="mt-4 leading-relaxed text-ink">Fully redesigned and fully autonomous atmospheric research capsule. Fully 3D printed with PA6-CF (carbon fiber nylon). Features a completely re-engineered active descent control assembly relocated to the base of the vehicle, integrating 3 independently controlled aerodynamic stabilization surfaces for precise trajectory and attitude control during descent.</p>
         <details class="wrong mt-6">
           <summary>WHAT WENT WRONG</summary>
-          <!-- EDIT ME: replace this placeholder with what actually went wrong on this project -->
-          <p class="wrong-body">A major issue was the low reliability of the fully redesigned cargo released system. Due to position of springs and the alignment rods on each corner of the release plate, sometimes the angle and friction were high enough to stopn the release mechanism from fully releasing. Although this could be solved through iteration, there was not enough time and I decided to shift focus to testing. Due to the poor calibration of the force sensors for engine thrust, readings were not accurate enough. However, this is easily fixed through software.
-</p>
+          <p class="wrong-body">A major issue was the low reliability of the fully redesigned cargo release system. Due to the position of the springs and the alignment rods on each corner of the release plate, sometimes the angle and friction were high enough to stop the release mechanism from fully releasing. Although this could be solved through iteration, there was not enough time and I decided to shift focus to testing. Due to the poor calibration of the force sensors for engine thrust, readings were not accurate enough. However, this is easily fixed through software.</p>
         </details>
         <div class="mt-auto pt-8">
           <p class="font-mono text-[11px] text-mute mb-3">SPEC SHEET</p>
@@ -586,10 +620,10 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
     <article id="project-lcc3" class="card grid md:grid-cols-12 mt-8" data-video="assets/videos/lcc-3.mp4" data-model="assets/models/lcc-3.glb">
       <div class="md:col-span-7 order-1 md:order-2">
         <div class="img-slot slideshow aspect-[16/10] md:aspect-auto md:h-full md:min-h-[26rem]">
-          <img src="assets/images/lcc-3-1.jpg" alt="LCC-3" class="active">
-          <img src="assets/images/lcc-3-2.jpg" alt="LCC-3">
-          <img src="assets/images/lcc-3-3.jpg" alt="LCC-3">
-          <div class="slide-bars"><i class="on"></i><i></i><i></i></div>
+          <img loading="lazy" decoding="async" src="assets/images/lcc-3-1.jpg" alt="Ehécatl LCC-3 lifting off from a field at dusk" class="active">
+          <img loading="lazy" decoding="async" src="assets/images/lcc-3-2.jpg" alt="Inside the LCC-3 payload bay: springs, wiring and rails">
+          <img loading="lazy" decoding="async" src="assets/images/lcc-3-3.jpg" alt="Sparks and smoke rising from the top of LCC-3">
+          <div class="slide-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
         </div>
       </div>
       <div class="md:col-span-5 order-2 md:order-1 p-6 md:p-10 flex flex-col">
@@ -598,8 +632,7 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
         <p class="mt-4 leading-relaxed text-ink">Fully autonomous, flight-tested experimental research vehicle. Achieved milestone as a pioneering 3D-printed cargo capsule to successfully flight-test. Features a fully integrated mechanical payload door release system, precision drogue parachute deployment architecture, and a three-solid-rocket-motor landing integration system for controlled landing and reuse.</p>
         <details class="wrong mt-6">
           <summary>WHAT WENT WRONG</summary>
-          <!-- EDIT ME: replace this placeholder with what actually went wrong on this project -->
-          <p class="wrong-body">Basic tolerance issues and part strength solved through iteration. During the triple static fire, one of the engines did not light up. After investigation, it was concluded that the failure to ignite was due to a faulty ignitor. However, during the landing attempt, the engine in the same engine bay also failed to ignite; the problem was in the electrical lines. There was also a premature stage separation caused by first-stage design.</p>
+          <p class="wrong-body">Basic tolerance issues and part strength solved through iteration. During the triple static fire, one of the engines did not light up. After investigation, it was concluded that the failure to ignite was due to a faulty igniter. However, during the landing attempt, the engine in the same engine bay also failed to ignite; the problem was in the electrical lines. There was also a premature stage separation caused by first-stage design.</p>
         </details>
         <div class="mt-auto pt-8">
           <p class="font-mono text-[11px] text-mute mb-3">SPEC SHEET</p>
@@ -612,10 +645,10 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
     <article class="card grid md:grid-cols-12 mt-8">
       <div class="md:col-span-7 order-1">
         <div class="img-slot slideshow aspect-[16/10] md:aspect-auto md:h-full md:min-h-[26rem]">
-          <img src="assets/images/cts-4-1.jpg" alt="CTS-4" class="active">
-          <img src="assets/images/cts-4-2.jpg" alt="CTS-4">
-          <img src="assets/images/cts-4-3.jpg" alt="CTS-4">
-          <div class="slide-bars"><i class="on"></i><i></i><i></i></div>
+          <img loading="lazy" decoding="async" src="assets/images/cts-4-1.jpg" alt="CTS-4 seen from below with its four flaps deployed" class="active">
+          <img loading="lazy" decoding="async" src="assets/images/cts-4-2.jpg" alt="The CTS-4 fiberglass shell held in one hand">
+          <img loading="lazy" decoding="async" src="assets/images/cts-4-3.jpg" alt="CTS-4 from above with its flaps open, showing the servos and linkages">
+          <div class="slide-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
         </div>
       </div>
       <div class="md:col-span-5 order-2 p-6 md:p-10 flex flex-col">
@@ -624,9 +657,7 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
         <p class="mt-4 leading-relaxed text-ink">Lightweight foam-board and fiberglass capsule featuring an apogee-triggered, mechanically deployable flap system designed to increase aerodynamic drag and reduce terminal descent velocity.</p>
         <details class="wrong mt-6">
           <summary>WHAT WENT WRONG</summary>
-          <!-- EDIT ME: replace this placeholder with what actually went wrong on this project -->
-          <p class="wrong-body"> Given that the vehicle was not designed using CAD, a major issue present was the imprecise path the flaps followed during release and retraction. Also affected by the lack of precision due to parts being handmade. However, the retractable flap design helped me a lot during the design of the aerodynamic surfaces of the Itzanma III capsule.
-</p>
+          <p class="wrong-body">Given that the vehicle was not designed using CAD, a major issue present was the imprecise path the flaps followed during release and retraction. Also affected by the lack of precision due to parts being handmade. However, the retractable flap design helped me a lot during the design of the aerodynamic surfaces of the Itzanma III capsule.</p>
         </details>
         <div class="mt-auto pt-8">
           <p class="font-mono text-[11px] text-mute mb-3">SPEC SHEET</p>
@@ -639,7 +670,7 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
     <article class="card grid md:grid-cols-12 mt-8">
       <div class="md:col-span-7 order-1 md:order-2">
         <div class="img-slot aspect-[16/10] md:aspect-auto md:h-full md:min-h-[26rem]">
-          <img src="assets/images/engine-1.jpg" alt="TVC Engine" class="active">
+          <img loading="lazy" decoding="async" src="assets/images/engine-1.jpg" alt="The TVC engine firing downward during a static test" class="active">
         </div>
       </div>
       <div class="md:col-span-5 order-2 md:order-1 p-6 md:p-10 flex flex-col">
@@ -648,7 +679,6 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
         <p class="mt-4 leading-relaxed text-ink">A compact experimental solid rocket motor engineered to prototype thrust vector control capabilities. Built entirely from accessible workshop components, the system features a flexible-membrane TVC assembly actively controlled via an onboard Arduino microcontroller. Validated through 5 rigorous static fire test campaigns to evaluate vector actuation, structural resilience, and thrust management.</p>
         <details class="wrong mt-6">
           <summary>WHAT WENT WRONG</summary>
-          <!-- EDIT ME: replace this placeholder with what actually went wrong on this project -->
           <p class="wrong-body">The engine parts were handmade, so there was a lack of precision that led to poor attachment between parts and imprecise paths of movement in the TVC system. However, the project laid the foundation of knowledge of rocket engine production along with basic thrust-vector control.</p>
         </details>
         <div class="mt-auto pt-8">
@@ -662,10 +692,10 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
     <article class="card grid md:grid-cols-12 mt-8">
       <div class="md:col-span-7 order-1">
         <div class="img-slot slideshow aspect-[16/10] md:aspect-auto md:h-full md:min-h-[26rem]">
-          <img src="assets/images/cts-2-1.jpg" alt="CTS-2" class="active">
-          <img src="assets/images/cts-2-2.jpg" alt="CTS-2">
-          <img src="assets/images/cts-2-3.jpg" alt="CTS-2">
-          <div class="slide-bars"><i class="on"></i><i></i><i></i></div>
+          <img loading="lazy" decoding="async" src="assets/images/cts-2-1.jpg" alt="CTS-2 in a field with its electronics exposed" class="active">
+          <img loading="lazy" decoding="async" src="assets/images/cts-2-2.jpg" alt="Wiring and electronics inside CTS-2">
+          <img loading="lazy" decoding="async" src="assets/images/cts-2-3.jpg" alt="CTS-2 engine firing downward through a test table">
+          <div class="slide-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
         </div>
       </div>
       <div class="md:col-span-5 order-2 p-6 md:p-10 flex flex-col">
@@ -674,7 +704,6 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
         <p class="mt-4 leading-relaxed text-ink">A $50-budget experimental flight capsule and a major milestone as the first vehicle in the program to integrate active electronics. Controlled via an onboard Arduino, the system successfully demonstrated braking engine activation during flight. Validated through two pre-flight static test campaigns.</p>
         <details class="wrong mt-6">
           <summary>WHAT WENT WRONG</summary>
-          <!-- EDIT ME: replace this placeholder with what actually went wrong on this project -->
           <p class="wrong-body">The capsule’s power supply had to be changed right before flight due to the first stage’s lower thrust than anticipated. This didn’t hurt the vehicle. The capsule’s cheap ultrasonic sensor was mainly affected by the ground surface and weather conditions, so it failed to produce readings precise enough for a successful landing. However, the engine ignition was successful, proving what could be done with limited resources.</p>
         </details>
         <div class="mt-auto pt-8">
@@ -688,12 +717,12 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
     <article class="card grid md:grid-cols-12 mt-8">
       <div class="md:col-span-7 order-1 md:order-2">
         <div class="img-slot slideshow aspect-[16/10] md:aspect-auto md:h-full md:min-h-[26rem]">
-          <img src="assets/images/others-1.jpg" alt="Pathfinders" class="active">
-          <img src="assets/images/others-2.jpg" alt="Pathfinders">
-          <img src="assets/images/others-3.jpg" alt="Pathfinders">
-          <img src="assets/images/others-4.jpg" alt="Pathfinders">
-          <img src="assets/images/others-5.jpg" alt="Pathfinders">
-          <div class="slide-bars"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          <img loading="lazy" decoding="async" src="assets/images/others-1.jpg" alt="Three early capsules side by side with their doors open" class="active">
+          <img loading="lazy" decoding="async" src="assets/images/others-2.jpg" alt="Wiring packed inside an early capsule">
+          <img loading="lazy" decoding="async" src="assets/images/others-3.jpg" alt="White capsule standing on a black test stand">
+          <img loading="lazy" decoding="async" src="assets/images/others-4.jpg" alt="Two early capsule bases, one large and one small">
+          <img loading="lazy" decoding="async" src="assets/images/others-5.jpg" alt="Foil-lined early capsule with an Arduino board and wiring">
+          <div class="slide-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
         </div>
       </div>
       <div class="md:col-span-5 order-2 md:order-1 p-6 md:p-10 flex flex-col">
@@ -702,8 +731,7 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
         <p class="mt-4 leading-relaxed text-ink">The first prototypes were built at age 12 from foam board, metal tape, and hot glue, then advanced to fiberglass, and then to 3D printing. Together they show my progress over the years and my learning curve.</p>
         <details class="wrong mt-6">
           <summary>WHAT WENT WRONG</summary>
-          <!-- EDIT ME: replace this placeholder with what actually went wrong on this project -->
-          <p class="wrong-body">Given that the vehicles were hand-made from cardboard, foamboard, and hot glue, they were significantly weak and imprecise. The ones that had electronics, they were also poorly made and often lacked soldering; instead, a header-pin approach was taken. However, without them, none of my other projects would exist.</p>
+          <p class="wrong-body">Given that the vehicles were hand-made from cardboard, foamboard, and hot glue, they were significantly weak and imprecise. The ones that had electronics were also poorly made and often lacked soldering; instead, a header-pin approach was taken. However, without them, none of my other projects would exist.</p>
         </details>
         <div class="mt-auto pt-8">
           <p class="font-mono text-[11px] text-mute mb-3">SPEC SHEET</p>
@@ -719,21 +747,19 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
     <article id="project-filter-wheel" class="card grid md:grid-cols-12 mt-8" data-video="assets/videos/wheel.mp4">
       <div class="md:col-span-7 order-1 md:order-2">
         <div class="img-slot slideshow aspect-[16/10] md:aspect-auto md:h-full md:min-h-[26rem]">
-          <img src="assets/images/wheel-1.jpg" alt="Telescope filter wheel" class="active">
-          <img src="assets/images/wheel-2.jpg" alt="Telescope filter wheel, second view">
-          <img src="assets/images/wheel-3.jpg" alt="Telescope filter wheel, third view">
-          <div class="slide-bars"><i class="on"></i><i></i><i></i></div>
+          <img loading="lazy" decoding="async" src="assets/images/wheel-1.jpg" alt="Telescope filter wheel" class="active">
+          <img loading="lazy" decoding="async" src="assets/images/wheel-2.jpg" alt="Telescope filter wheel, second view">
+          <img loading="lazy" decoding="async" src="assets/images/wheel-3.jpg" alt="Telescope filter wheel, third view">
+          <div class="slide-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
         </div>
       </div>
       <div class="md:col-span-5 order-2 md:order-1 p-6 md:p-10 flex flex-col">
         <p class="font-mono text-xs text-orange">ENTRY 01 // 2026</p>
         <h4 class="mt-3 text-3xl font-bold tracking-tight text-white">Telescope Filter Wheel</h4>
-        <!-- DRAFT: edit this description -->
         <p class="mt-4 leading-relaxed text-ink">A filter wheel for my telescope camera. It has nine slots: seven for filters, one empty for a clear view, and one closed slot that blocks the light completely. The design is modular, and an Arduino controls it. I also designed a companion app for the telescope. It pairs with the wheel, tells it which filter to rotate into place, and takes the pictures, so a set of shots through different filters runs without touching the setup.</p>
         <details class="wrong mt-6">
           <summary>WHAT WENT WRONG</summary>
-          <!-- EDIT ME: replace this placeholder with what actually went wrong on this project -->
-          <p class="wrong-body">Initially controlled wheel positioning using an open-loop step-count method. However, accumulated motor slip and step drift over multiple rotations led to filter slot misalignment. Resolved this by designing a custom mechanical indexing pattern that triggers limit switches upon exact slot alignment, providing reliable closed-loop position feedback to the Arduino for precise slot registration</p>
+          <p class="wrong-body">Initially controlled wheel positioning using an open-loop step-count method. However, accumulated motor slip and step drift over multiple rotations led to filter slot misalignment. Resolved this by designing a custom mechanical indexing pattern that triggers limit switches upon exact slot alignment, providing reliable closed-loop position feedback to the Arduino for precise slot registration.</p>
         </details>
         <div class="mt-auto pt-8">
           <p class="font-mono text-[11px] text-mute mb-3">SPEC SHEET</p>
@@ -746,10 +772,10 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
     <article class="card grid md:grid-cols-12 mt-8" data-model="assets/models/car.glb">
       <div class="md:col-span-7 order-1">
         <div class="img-slot slideshow aspect-[16/10] md:aspect-auto md:h-full md:min-h-[26rem]">
-          <img src="assets/images/rc-car-1.jpg" alt="RC Car" class="active">
-          <img src="assets/images/rc-car-2.jpg" alt="RC Car">
-          <img src="assets/images/rc-car-3.jpg" alt="RC Car">
-          <div class="slide-bars"><i class="on"></i><i></i><i></i></div>
+          <img loading="lazy" decoding="async" src="assets/images/rc-car-1.jpg" alt="CAD model of the autonomous car" class="active">
+          <img loading="lazy" decoding="async" src="assets/images/rc-car-2.jpg" alt="Raspberry Pi and ribbon cable installed in the car">
+          <img loading="lazy" decoding="async" src="assets/images/rc-car-3.jpg" alt="The car chassis opened up next to its CAD model on a laptop">
+          <div class="slide-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
         </div>
       </div>
       <div class="md:col-span-5 order-2 p-6 md:p-10 flex flex-col">
@@ -758,7 +784,6 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
         <p class="mt-4 leading-relaxed text-ink">A custom 1/10-scale 4WD mechanical chassis engineered for outdoor autonomous navigation, powered by a Raspberry Pi 5 and BTS7960 high-current motor drivers. Features custom structural mounting brackets integrating an advanced sensor suite: a NEO-M8N GPS for real-world route navigation, an MPU9250 IMU for precise heading and orientation, and a COIN-D6 LiDAR dedicated to real-time environmental mapping and obstacle avoidance.</p>
         <details class="wrong mt-6">
           <summary>WHAT WENT WRONG</summary>
-          <!-- EDIT ME: replace this placeholder with what actually went wrong on this project -->
           <p class="wrong-body">Ran into normal issues with component tolerances due to a lack of precision on some spec sheets, magnified through 3D printing. Also dealt with an issue on the 7.4V-to-5V step-down converter to make sure the microcontroller and 5V components could operate safely. Faced some problems printing the wheels with TPU as well, but it turned out to be a slicer setup issue rather than a design flaw. </p>
         </details>
         <div class="mt-auto pt-8">
@@ -772,11 +797,11 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
     <article id="project-humanoid" class="card grid md:grid-cols-12 mt-8" data-video="assets/videos/humanoid.mp4" data-model="assets/models/humanoid.glb">
       <div class="md:col-span-7 order-1 md:order-2">
         <div class="img-slot slideshow aspect-[16/10] md:aspect-auto md:h-full md:min-h-[26rem]">
-          <img src="assets/images/humanoid-detail.jpg" alt="Humanoid" class="active">
-          <img src="assets/images/humanoid-1.jpg" alt="Humanoid">
-          <img src="assets/images/humanoid-2.jpg" alt="Humanoid">
-          <img src="assets/images/humanoid-3.jpg" alt="Humanoid">
-          <div class="slide-bars"><i class="on"></i><i></i><i></i><i></i></div>
+          <img loading="lazy" decoding="async" src="assets/images/humanoid-detail.jpg" alt="Close-up of the humanoid robot's head and camera" class="active">
+          <img loading="lazy" decoding="async" src="assets/images/humanoid-1.jpg" alt="The humanoid robot, full front view">
+          <img loading="lazy" decoding="async" src="assets/images/humanoid-2.jpg" alt="Wiring and servo driver board on the humanoid">
+          <img loading="lazy" decoding="async" src="assets/images/humanoid-3.jpg" alt="Hip joints and servos of the humanoid">
+          <div class="slide-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
         </div>
       </div>
       <div class="md:col-span-5 order-2 md:order-1 p-6 md:p-10 flex flex-col">
@@ -785,7 +810,6 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
         <p class="mt-4 leading-relaxed text-ink">Designed in Fusion 360 in one week and assembled in four days. Features 20 degrees of freedom (DOF) with a modular joint architecture actuated by MG996R servos, 3D printed entirely in carbon-fiber engineering filaments.</p>
         <details class="wrong mt-6">
           <summary>WHAT WENT WRONG</summary>
-          <!-- EDIT ME: replace this placeholder with what actually went wrong on this project -->
           <p class="wrong-body">Had no issues during design and fabrication. However, while adapting the IR camera module to fit inside the head space, the light sensors broke; I desoldered them and soldered new ones to fix it. During testing, I noticed a lot of servo jitter in parts facing high stress because the hinges were mounted directly onto the servo shafts. </p>
         </details>
         <div class="mt-auto pt-8">
@@ -799,11 +823,11 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
     <article id="project-rover" class="card grid md:grid-cols-12 mt-8" data-video="assets/videos/rover.mp4" data-model="assets/models/rover.glb">
       <div class="md:col-span-7 order-1">
         <div class="img-slot slideshow aspect-[16/10] md:aspect-auto md:h-full md:min-h-[26rem]">
-          <img src="assets/images/rover-detail.jpg" alt="Rover" class="active">
-          <img src="assets/images/rover-1.jpg" alt="Rover">
-          <img src="assets/images/rover-2.jpg" alt="Rover">
-          <img src="assets/images/rover-3.jpg" alt="Rover">
-          <div class="slide-bars"><i class="on"></i><i></i><i></i><i></i></div>
+          <img loading="lazy" decoding="async" src="assets/images/rover-detail.jpg" alt="Front view of the 3D-printed Perseverance rover model on concrete" class="active">
+          <img loading="lazy" decoding="async" src="assets/images/rover-1.jpg" alt="Wireframe CAD model of the rover">
+          <img loading="lazy" decoding="async" src="assets/images/rover-2.jpg" alt="The rover during assembly, showing its rocker-bogie suspension">
+          <img loading="lazy" decoding="async" src="assets/images/rover-3.jpg" alt="Wiring and motor electronics inside the rover body">
+          <div class="slide-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
         </div>
       </div>
       <div class="md:col-span-5 order-2 p-6 md:p-10 flex flex-col">
@@ -812,7 +836,6 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
         <p class="mt-4 leading-relaxed text-ink">Designed from scratch in under two months while teaching myself Fusion 360. Features a fully functional, 3D-printed mechanical rocker-bogie suspension system accurately mimicking NASA's rover geometry. Engineered with autonomous self-driving capabilities utilizing onboard sonic sensors for real-time obstacle avoidance, alongside live data transmission telemetry loops.</p>
         <details class="wrong mt-6">
           <summary>WHAT WENT WRONG</summary>
-          <!-- EDIT ME: replace this placeholder with what actually went wrong on this project -->
           <p class="wrong-body">This was my first time 3D printing and designing, so I had a lot of trouble with tolerances. I also didn’t know about print layer orientation, so some parts that were exposed to high forces failed. All of these problems were solved through iteration, but most importantly, they taught me many skills that I now frequently use when working on other projects.</p>
         </details>
         <div class="mt-auto pt-8">
@@ -840,7 +863,7 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
 
   <div class="mt-24 md:mt-32 grid md:grid-cols-12 gap-8 md:gap-16 items-center">
     <div class="md:col-span-7">
-      <div class="img-slot aspect-square md:aspect-[4/3]"><img src="assets/images/mapc.jpg" alt="MAPC Technologies" class="active"></div>
+      <div class="img-slot aspect-square md:aspect-[4/3]"><img loading="lazy" decoding="async" src="assets/images/mapc.jpg" alt="Two MAPC teammates talking in a field, with rocket pieces and a parachute on the ground" class="active"></div>
     </div>
     <div class="md:col-span-5">
       <p class="font-mono text-xs text-orange">CO-FOUNDER &amp; TEAM LEAD // 2021 – PRESENT</p>
@@ -856,7 +879,7 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
       <p class="mt-4 leading-relaxed text-ink">Senior Board member and multi-committee chair, leading the Senior Class Apparel Committee to manage the end-to-end design, production, and distribution of custom class wear for a student body of over 600. Spearheaded direct coordination with manufacturing vendors to optimize production timelines, while engineering an efficient logistics and distribution framework to handle high-volume delivery under tight deadlines.</p>
     </div>
     <div class="md:col-span-7 order-1 md:order-2">
-      <div class="img-slot aspect-square md:aspect-[4/3]"><img src="assets/images/senior board.jpg" alt="Senior Board" class="active"></div>
+      <div class="img-slot aspect-square md:aspect-[4/3]"><img loading="lazy" decoding="async" src="assets/images/senior board.jpg" alt="The Senior Board posing together in a classroom" class="active"></div>
     </div>
   </div>
 
@@ -880,12 +903,12 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
       <div class="flex flex-col items-center md:px-10">
         <h4 class="text-2xl font-bold tracking-tight text-white">Bagel Fund Grantee</h4>
         <p class="mt-2 font-mono text-sm text-orange">$450 // 2025</p>
-        <div class="img-slot contain w-full max-w-xs aspect-square mt-8"><img src="assets/images/bagel-fund.jpg" alt="Bagel Fund" class="active"></div>
+        <div class="img-slot contain w-full max-w-xs aspect-square mt-8"><img loading="lazy" decoding="async" src="assets/images/bagel-fund.jpg" alt="Bagel Fund logo" class="active"></div>
       </div>
       <div class="flex flex-col items-center md:px-10">
         <h4 class="text-2xl font-bold tracking-tight text-white">Medici Project Grantee</h4>
         <p class="mt-2 font-mono text-sm text-orange">1517 FUND // $1,000 // 2024</p>
-        <div class="img-slot contain w-full max-w-xs aspect-square mt-8"><img src="assets/images/1517-fund.jpg" alt="1517 Fund" class="active"></div>
+        <div class="img-slot contain w-full max-w-xs aspect-square mt-8"><img loading="lazy" decoding="async" src="assets/images/1517-fund.jpg" alt="1517 Fund logo" class="active"></div>
       </div>
     </div>
   </div>
@@ -915,7 +938,7 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
     <a href="astro-catalog.html" class="shrink-0 bg-orange text-bg px-7 py-3.5 font-mono text-sm font-medium hover:bg-white transition-colors text-center">See full astrophotography catalog &rarr;</a>
   </div>
 
-  <div class="mt-12"><h4 class="font-mono text-sm text-orange border-b border-line pb-4">[ HIGHLIGHTS ]</h4><div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 astro-hl"><figure class="m-0 group"><div class="img-slot aspect-square"><span class="absolute inset-0 flex items-center justify-center font-mono text-[11px] text-mute text-center p-3">MINERAL MOON</span><img src="assets/images/moon-1.jpg" alt="MINERAL MOON" class="active" onerror="this.remove()"></div><figcaption class="mt-2 flex justify-between font-mono text-[11px] text-mute"><span>MINERAL MOON</span><span class="text-orange">MOON</span></figcaption></figure><figure class="m-0 group"><div class="img-slot aspect-square"><span class="absolute inset-0 flex items-center justify-center font-mono text-[11px] text-mute text-center p-3">SATURN</span><img src="assets/images/saturn.jpg" alt="SATURN" class="active" onerror="this.remove()"></div><figcaption class="mt-2 flex justify-between font-mono text-[11px] text-mute"><span>SATURN</span><span class="text-orange">PLANET</span></figcaption></figure><figure class="m-0 group"><div class="img-slot aspect-square"><span class="absolute inset-0 flex items-center justify-center font-mono text-[11px] text-mute text-center p-3">ANDROMEDA GALAXY</span><img src="assets/images/andromeda.jpg" alt="ANDROMEDA GALAXY" class="active" onerror="this.remove()"></div><figcaption class="mt-2 flex justify-between font-mono text-[11px] text-mute"><span>ANDROMEDA GALAXY</span><span class="text-orange">DEEP SKY</span></figcaption></figure><figure class="m-0 group"><div class="img-slot aspect-square"><span class="absolute inset-0 flex items-center justify-center font-mono text-[11px] text-mute text-center p-3">ORION NEBULA</span><img src="assets/images/orion.jpg" alt="ORION NEBULA" class="active" onerror="this.remove()"></div><figcaption class="mt-2 flex justify-between font-mono text-[11px] text-mute"><span>ORION NEBULA</span><span class="text-orange">DEEP SKY</span></figcaption></figure></div><p class="mt-5 font-mono text-xs text-mute">The rest of the moon, planets and deep sky are in <a href="astro-catalog.html" class="text-orange underline underline-offset-4">the full catalog</a>.</p></div>
+  <div class="mt-12"><h4 class="font-mono text-sm text-orange border-b border-line pb-4">[ HIGHLIGHTS ]</h4><div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 astro-hl"><figure class="m-0 group"><div class="img-slot aspect-square"><span class="absolute inset-0 flex items-center justify-center font-mono text-[11px] text-mute text-center p-3" aria-hidden="true">MINERAL MOON</span><img loading="lazy" decoding="async" src="assets/images/moon-1.jpg" alt="Mineral Moon: the full disk with its blue and orange surface tones brought out" class="active" onerror="this.remove()"></div><figcaption class="mt-2 flex justify-between font-mono text-[11px] text-mute"><span>MINERAL MOON</span><span class="text-orange">MOON</span></figcaption></figure><figure class="m-0 group"><div class="img-slot aspect-square"><span class="absolute inset-0 flex items-center justify-center font-mono text-[11px] text-mute text-center p-3" aria-hidden="true">SATURN</span><img loading="lazy" decoding="async" src="assets/images/saturn.jpg" alt="Saturn and its rings" class="active" onerror="this.remove()"></div><figcaption class="mt-2 flex justify-between font-mono text-[11px] text-mute"><span>SATURN</span><span class="text-orange">PLANET</span></figcaption></figure><figure class="m-0 group"><div class="img-slot aspect-square"><span class="absolute inset-0 flex items-center justify-center font-mono text-[11px] text-mute text-center p-3" aria-hidden="true">ANDROMEDA GALAXY</span><img loading="lazy" decoding="async" src="assets/images/andromeda.jpg" alt="The Andromeda Galaxy" class="active" onerror="this.remove()"></div><figcaption class="mt-2 flex justify-between font-mono text-[11px] text-mute"><span>ANDROMEDA GALAXY</span><span class="text-orange">DEEP SKY</span></figcaption></figure><figure class="m-0 group"><div class="img-slot aspect-square"><span class="absolute inset-0 flex items-center justify-center font-mono text-[11px] text-mute text-center p-3" aria-hidden="true">ORION NEBULA</span><img loading="lazy" decoding="async" src="assets/images/orion.jpg" alt="The Orion Nebula" class="active" onerror="this.remove()"></div><figcaption class="mt-2 flex justify-between font-mono text-[11px] text-mute"><span>ORION NEBULA</span><span class="text-orange">DEEP SKY</span></figcaption></figure></div><p class="mt-5 font-mono text-xs text-mute">The rest of the moon, planets and deep sky are in <a href="astro-catalog.html" class="text-orange underline underline-offset-4">the full catalog</a>.</p></div>
 </section>
 
 <!-- ============ MY HUMAN SIDE ============ -->
@@ -928,10 +951,10 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
 
   <div class="mt-8 grid md:grid-cols-12 gap-8 md:gap-12 items-center">
     <div class="md:col-span-7">
-      <p class="text-lg leading-relaxed text-ink">My life changed when I was five years old, watching TV. I was playing with Legos on the floor, and out of the sudden a random movie started playing. It was “Fly Me to the Moon,” a story told through the perspective of a group of flies whose curiosity led them to get on board a Saturn V and fly to the moon along with the human astronauts. This was the first time I saw a rocket, and probably the first time I saw any close-ups of the moon. At that age, I already had an interest in the sky, especially at night, but I never imagined it was possible to reach the moon. Since then, I knew I wanted to be an aerospace engineer, although I didn’t know what aerospace or engineering was. My life has revolved around space since I was little, and now that I am older, this passion grows more and more. Just like the flies, my curiosity led me here, but rather than going to the moon, I want to be the one building the rockets.</p>
+      <p class="text-lg leading-relaxed text-ink">My life changed when I was five years old, watching TV. I was playing with Legos on the floor, and all of a sudden a random movie started playing. It was “Fly Me to the Moon,” a story told through the perspective of a group of flies whose curiosity led them to get on board a Saturn V and fly to the moon along with the human astronauts. This was the first time I saw a rocket, and probably the first time I saw any close-ups of the moon. At that age, I already had an interest in the sky, especially at night, but I never imagined it was possible to reach the moon. Since then, I knew I wanted to be an aerospace engineer, although I didn’t know what aerospace or engineering was. My life has revolved around space since I was little, and now that I am older, this passion grows more and more. Just like the flies, my curiosity led me here, but rather than going to the moon, I want to be the one building the rockets.</p>
     </div>
     <div class="md:col-span-5">
-      <div class="img-slot contain aspect-[4/3]"><img src="assets/images/drawing-1.jpg" alt="Drawing" class="active"></div>
+      <div class="img-slot contain aspect-[4/3]"><img loading="lazy" decoding="async" src="assets/images/drawing-1.jpg" alt="Childhood drawing titled &quot;Lo que quiero ser de grande: astrónomo&quot; (what I want to be when I grow up: astronomer)" class="active"></div>
     </div>
   </div>
 
@@ -968,7 +991,7 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
     <div class="card p-6 md:p-8 md:col-span-4">
       <p class="font-mono text-xs text-orange">[ THE GOAL ]</p>
       <!-- EDIT ME: draft goal paragraph -->
-      <p class="mt-5 leading-relaxed text-ink">Working toward a B.S. in Mechanical Engineering and a future M.S. in Aerospace Engineering at UCLA. My goal is to design reusable flight hardware for aerospace companies focusing on rapid reusability launch systems, contributing to humanity’s efforts of expanding to outer space.</p>
+      <p class="mt-5 leading-relaxed text-ink">Working toward a B.S. in Mechanical Engineering and a future M.S. in Aerospace Engineering at UCLA. My goal is to design reusable flight hardware for aerospace companies focusing on rapidly reusable launch systems, contributing to humanity’s efforts to expand into outer space.</p>
     </div>
   </div>
 
@@ -993,7 +1016,7 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
   <div class="max-w-7xl mx-auto px-6 md:px-10 py-24 grid md:grid-cols-12 gap-12">
     <div class="md:col-span-4">
       <h2 class="h-sec font-bold text-white">About &amp; honors</h2>
-      <div class="img-slot aspect-[4/5] mt-10"><img src="assets/images/portrait.jpg" alt="Portrait" class="active"></div>
+      <div class="img-slot aspect-[4/5] mt-10"><img loading="lazy" decoding="async" src="assets/images/portrait.jpg" alt="Diego Marin" class="active"></div>
     </div>
     <div class="md:col-span-7 md:col-start-6 space-y-16">
       <div>
@@ -1036,15 +1059,15 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
             <input type="hidden" name="_captcha" value="false">
             <div>
               <label for="rname" class="block font-mono text-xs text-mute">NAME</label>
-              <input id="rname" name="name" type="text" required class="mt-2 w-full bg-bg border border-line px-3 py-2.5 text-white focus:border-orange">
+              <input id="rname" name="name" type="text" autocomplete="name" required class="mt-2 w-full bg-bg border border-line px-3 py-2.5 text-white focus:border-orange">
             </div>
             <div>
               <label for="remail" class="block font-mono text-xs text-mute">EMAIL</label>
-              <input id="remail" name="email" type="email" required class="mt-2 w-full bg-bg border border-line px-3 py-2.5 text-white focus:border-orange">
+              <input id="remail" name="email" type="email" autocomplete="email" required class="mt-2 w-full bg-bg border border-line px-3 py-2.5 text-white focus:border-orange">
             </div>
             <div>
               <label for="rnote" class="block font-mono text-xs text-mute">COMPANY OR REASON (OPTIONAL)</label>
-              <input id="rnote" name="company_or_reason" type="text" class="mt-2 w-full bg-bg border border-line px-3 py-2.5 text-white focus:border-orange">
+              <input id="rnote" name="company_or_reason" type="text" autocomplete="organization" class="mt-2 w-full bg-bg border border-line px-3 py-2.5 text-white focus:border-orange">
             </div>
             <button type="submit" class="bg-orange text-bg px-6 py-2.5 font-mono text-xs font-medium hover:bg-white">Send request</button>
             <p id="resume-status" class="font-mono text-xs" role="status" aria-live="polite"></p>
@@ -1058,11 +1081,11 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
       <input type="hidden" name="_captcha" value="false">
       <div>
         <label for="name" class="block font-mono text-xs text-mute">NAME</label>
-        <input id="name" name="name" type="text" required class="mt-2 w-full bg-panel border border-line px-4 py-3 text-white focus:border-orange">
+        <input id="name" name="name" type="text" autocomplete="name" required class="mt-2 w-full bg-panel border border-line px-4 py-3 text-white focus:border-orange">
       </div>
       <div>
         <label for="email" class="block font-mono text-xs text-mute">EMAIL</label>
-        <input id="email" name="email" type="email" required class="mt-2 w-full bg-panel border border-line px-4 py-3 text-white focus:border-orange">
+        <input id="email" name="email" type="email" autocomplete="email" required class="mt-2 w-full bg-panel border border-line px-4 py-3 text-white focus:border-orange">
       </div>
       <div>
         <label for="message" class="block font-mono text-xs text-mute">MESSAGE</label>
@@ -1078,7 +1101,7 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
 
 <footer class="border-t border-line">
   <div class="max-w-7xl mx-auto px-6 md:px-10 py-8 font-mono text-xs text-mute flex justify-between">
-    <span>DIEGO MARIN // LOS ANGELES </span>
+    <span>DIEGO MARIN // LOS ANGELES</span>
     <span>© 2026</span>
   </div>
 </footer>
@@ -1098,7 +1121,12 @@ document.querySelectorAll('.slideshow').forEach(slot => {
     imgs[idx].classList.add('active');
     if (bars[idx]) bars[idx].classList.add('on');
   };
-  const start = () => { clearInterval(timer); timer = setInterval(() => show(idx + 1), 4500); };
+  // auto-advance waits while the slideshow is off screen, or while someone is pointing at it or tabbing through it
+  const canHover = matchMedia('(hover: hover)').matches;
+  let seen = false;
+  new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting; }).observe(slot);
+  const held = () => !seen || (canHover && slot.matches(':hover')) || slot.querySelector(':focus-visible');
+  const start = () => { clearInterval(timer); timer = setInterval(() => { if (!held()) show(idx + 1); }, 4500); };
   const manual = n => { show(n); start(); };   // restarts the countdown so your pick stays for a full interval
 
   [['prev', '\u2039', 'Previous image', -1], ['next', '\u203A', 'Next image', 1]].forEach(([cls, ch, label, d]) => {
@@ -1219,6 +1247,7 @@ document.querySelectorAll('.slideshow').forEach(slot => {
         if (v && k !== key) v.pause();
       });
       Object.keys(buttons).forEach(k => buttons[k].setAttribute('aria-pressed', String(k === key)));
+      slot.inert = key !== 'photos';   // keeps Tab out of the arrows hidden behind the video or 3D panel
       if (key === 'video' && !quiet) {
         const vid = panels.video.querySelector('video');
         if (vid) { const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); }
@@ -1353,10 +1382,10 @@ cf.addEventListener('submit', async e => {
     var row=document.createElement('div');row.className='prow rv';row.dataset.cat=c;
     row.innerHTML='<button type="button" class="phead" aria-expanded="false"><span class="pn"></span><span class="pt"></span><span class="pth" aria-hidden="true"></span><span class="ps"></span><span class="pp" aria-hidden="true">+</span></button><div class="pbody"></div>';
     row.querySelector('.pn').textContent=num;row.querySelector('.pt').textContent=a.querySelector('h4').textContent.replace(/\s*\(.*\)\s*$/,'').trim();
-    var ps=row.querySelector('.ps');if(st){ps.textContent=st;if(/FLIGHT-PROVEN|BUILT AND WORKING/.test(st))ps.classList.add('live')}else ps.classList.add('empty');var im=a.querySelector('.img-slot img');if(im){var ti=document.createElement('img');ti.alt='';ti.src=im.getAttribute('src');ti.onerror=function(){ti.remove()};row.querySelector('.pth').appendChild(ti)}
-    a.before(row);row.querySelector('.pbody').appendChild(a);rows.push(row)})});
+    var ps=row.querySelector('.ps');if(st){ps.textContent=st;if(/FLIGHT-PROVEN|BUILT AND WORKING/.test(st))ps.classList.add('live')}else ps.classList.add('empty');var im=a.querySelector('.img-slot img');if(im){var ti=document.createElement('img');ti.alt='';ti.onerror=function(){ti.remove()};row.querySelector('.pth').appendChild(ti);row.addEventListener('pointerenter',function(){ti.src=im.getAttribute('src')},{once:true})}
+    a.before(row);var pb=row.querySelector('.pbody');pb.id='row-'+c+'-'+num;row.querySelector('.phead').setAttribute('aria-controls',pb.id);pb.appendChild(a);rows.push(row)})});
   function setRow(r,o){r.classList.toggle('open',o);r.querySelector('.phead').setAttribute('aria-expanded',o)}
-  function goRow(r){setTimeout(function(){r.scrollIntoView({behavior:'smooth',block:'start'})},70)}
+  function goRow(r){setTimeout(function(){r.scrollIntoView({block:'start'})},70)}
   wrap.addEventListener('click',function(e){var h=e.target.closest('.phead');if(!h)return;var r=h.parentNode,o=!r.classList.contains('open');rows.forEach(function(x){setRow(x,false)});setRow(r,o);if(o)goRow(r)});
   function openId(id){var a=id&&document.getElementById(id),r=a&&a.closest('.prow');if(!r)return;rows.forEach(function(x){setRow(x,false)});r.style.display='';setRow(r,true);goRow(r)}
   addEventListener('hashchange',function(){openId(location.hash.slice(1))});if(location.hash.length>1)setTimeout(function(){openId(location.hash.slice(1))},300);
@@ -1367,12 +1396,14 @@ cf.addEventListener('submit', async e => {
     wrap.querySelectorAll('h3[data-cat],.prow').forEach(function(k){k.style.display=(f==='all'||k.dataset.cat===f)?'':'none'})});
   ['hero-resume','nav-resume'].forEach(function(id){document.getElementById(id).addEventListener('click',function(e){e.preventDefault();document.getElementById('contact').scrollIntoView();var t=document.getElementById('resume-toggle');if(t&&t.getAttribute('aria-expanded')!=='true')t.click()})});
   var mm=document.getElementById('more-menu');document.addEventListener('click',function(e){if(mm.open&&(!mm.contains(e.target)||e.target.closest('a')))mm.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mm.open){mm.open=false;mm.querySelector('summary').focus()}});
 })();
 </script>
 <script>
 (function(){var b=document.getElementById('menu-btn'),m=document.getElementById('mobile-menu');
 function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'CLOSE':'MENU'}
 b.onclick=function(){set(m.hidden)};m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
 addEventListener('resize',function(){if(innerWidth>=768)set(false)})})();
 </script>
 <script>
@@ -1380,16 +1411,17 @@ addEventListener('resize',function(){if(innerWidth>=768)set(false)})})();
   var svg=document.getElementById('traj'),home=document.getElementById('home');
   if(svg){
     var P=svg.querySelector('#tp'),T=svg.querySelector('#tt'),D=svg.querySelector('#td'),H=svg.querySelector('#th'),R=svg.querySelector('#tr'),G=svg.querySelector('#tm'),L=P.getTotalLength(),V=svg.querySelector('#tv'),NS='http://www.w3.org/2000/svg';
-    [[0,'LAUNCH',-4],[.42,'APOGEE',0],[.72,'CHUTE',0],[1,'TOUCHDOWN',-62]].forEach(function(m){var pt=P.getPointAtLength(m[0]*L);
+    [[0,'LAUNCH',-4],[.42,'APOGEE',0],[.72,'CHUTE',0],[1,'TOUCHDOWN',-74]].forEach(function(m){var pt=P.getPointAtLength(m[0]*L);
       var c=document.createElementNS(NS,'circle');c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',2.5);c.style.fill='rgb(var(--mute))';G.appendChild(c);
       var t=document.createElementNS(NS,'text');t.setAttribute('x',pt.x+m[2]+(m[1]==='LAUNCH'?0:8));t.setAttribute('y',pt.y+(m[1]==='APOGEE'?-14:26));t.textContent=m[1];t.style.cssText='font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;fill:rgb(var(--mute))';G.appendChild(t)});
-    var DUR=11000,t0=performance.now();
-    (function f(now){var t=((now-t0)%DUR)/DUR,p=Math.min(1,t/.84),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,q=p*.35+e*.65,pt=P.getPointAtLength(q*L);
+    var DUR=11000,t0=performance.now(),still=matchMedia('(prefers-reduced-motion: reduce)').matches,run=false;
+    function f(now){if(!run)return;if(still)now=t0+DUR*.5;var t=((now-t0)%DUR)/DUR,p=Math.min(1,t/.84),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,q=p*.35+e*.65,pt=P.getPointAtLength(q*L);
       T.style.strokeDasharray=q+' 2';T.style.opacity=t>.9?Math.max(0,1-(t-.9)/.1):1;
       D.setAttribute('cx',pt.x);D.setAttribute('cy',pt.y);H.setAttribute('cx',pt.x);H.setAttribute('cy',pt.y);H.setAttribute('r',6+((now/90)%10)*1.4);H.style.opacity=1-((now/90)%10)/10;
       var alt=Math.max(0,Math.round((520-pt.y)/480*1480));R.textContent='ALT '+alt.toLocaleString('en-US')+' M';R.setAttribute('x',pt.x+(pt.x>430?-96:16));R.setAttribute('y',pt.y<90?pt.y+30:pt.y-14);var a0=P.getPointAtLength(Math.max(0,q*L-3)),a1=P.getPointAtLength(Math.min(L,q*L+3)),dx=a1.x-a0.x,dy=a1.y-a0.y,dl=Math.hypot(dx,dy)||1;V.setAttribute('x1',pt.x+dx/dl*10);V.setAttribute('y1',pt.y+dy/dl*10);V.setAttribute('x2',pt.x+dx/dl*26);V.setAttribute('y2',pt.y+dy/dl*26);
       D.style.opacity=V.style.opacity=R.style.opacity=t>.93?Math.max(0,1-(t-.93)/.07):1;H.style.display=t>.93?'none':'';
-      requestAnimationFrame(f)})(t0)}
+      if(!still)requestAnimationFrame(f)}
+    new IntersectionObserver(function(l){var v=l[l.length-1].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(f)}else run=v}).observe(svg)}
   var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
   document.querySelectorAll('.h-sec,.contact-title,.spot,.hero-stats>div,.prow').forEach(function(n){n.classList.add('rv');io.observe(n)});
 })();
@@ -1401,7 +1433,7 @@ var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isInterse
 </script>
 <script>
 (function(){
-  var h=document.querySelector('header'),on=function(){h.classList.toggle('scrolled',scrollY>8)};addEventListener('scroll',on,{passive:true});on();
+  var h=document.querySelector('header'),bar=document.getElementById('progress'),on=function(){h.classList.toggle('scrolled',scrollY>8);bar.style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')'};addEventListener('scroll',on,{passive:true});on();
   var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){var n=x.target;n.style.transitionDelay=(n.dataset.d||0)+'ms';n.classList.add('in');io.unobserve(n);setTimeout(function(){n.style.transitionDelay=''},1500)}})},{threshold:.1});
   ['#skills .py-6','#leadership>div','#human .card','#about li','#about .img-slot','#contact form','#contact .space-y-3','.astro-hl figure'].forEach(function(sel){
     document.querySelectorAll(sel).forEach(function(n,i){if(n.classList.contains('rv'))return;n.classList.add('rv');n.dataset.d=(i%5)*80;io.observe(n)})});
@@ -1432,9 +1464,9 @@ var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isInterse
       <div><p class="font-mono text-[11px] text-orange">[ CURRENT BUILD ]</p><h3 id="models-title" class="text-xl font-bold text-white">Gearbox models</h3></div>
       <button type="button" id="models-close" class="font-mono text-xs text-mute hover:text-orange">CLOSE [ESC]</button>
     </div>
-    <div class="flex flex-wrap gap-2 p-4 md:p-5" role="tablist" aria-label="Choose a model">
-      <button type="button" role="tab" class="pill mtab" data-m="one" aria-selected="true">ONE-STAGE GEARBOX</button>
-      <button type="button" role="tab" class="pill mtab" data-m="two" aria-selected="false">TWO-STAGE GEARBOX</button>
+    <div class="flex flex-wrap gap-2 p-4 md:p-5" role="group" aria-label="Choose a model">
+      <button type="button" class="pill mtab" data-m="one" aria-pressed="true">ONE-STAGE GEARBOX</button>
+      <button type="button" class="pill mtab" data-m="two" aria-pressed="false">TWO-STAGE GEARBOX</button>
     </div>
     <div id="models-stage"></div>
     <div class="p-4 md:p-5 border-t border-line">
@@ -1450,7 +1482,7 @@ var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isInterse
   var modal=document.getElementById('models-modal'),stage=document.getElementById('models-stage'),note=document.getElementById('models-note'),open=document.getElementById('models-btn'),last=null,cur='one',loader=null;
   function load(){return loader||(loader=new Promise(function(res,rej){if(window.customElements&&customElements.get('model-viewer'))return res();var sc=document.createElement('script');sc.type='module';sc.src='https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)}))}
   function show(k){cur=k;
-    modal.querySelectorAll('.mtab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.m===k)});
+    modal.querySelectorAll('.mtab').forEach(function(t){t.setAttribute('aria-pressed',t.dataset.m===k)});
     note.textContent=M[k].note;
     stage.innerHTML='<div class="font-mono text-xs text-mute p-10 text-center">[ LOADING 3D MODEL... ]</div>';
     load().then(function(){
@@ -1477,8 +1509,8 @@ var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isInterse
     <div class="ustripe" aria-hidden="true"></div>
     <div class="chead"><div><p>[ CURRENT BUILD ]</p><h3 id="com-title">Bill of materials</h3></div><button type="button" id="com-close">CLOSE [ESC]</button></div>
     <div class="stats" id="com-stats"></div>
-    <div class="tools"><button type="button" class="chip on" data-g="">ALL</button><button type="button" class="chip" data-g="Printed Parts">PRINTED</button><button type="button" class="chip" data-g="Purchased Parts">PURCHASED</button><input id="com-q" type="search" placeholder="Search parts..." aria-label="Search parts" autocomplete="off"></div>
-    <div class="cwrap"><table><thead><tr><th>PART</th><th>SIZE</th><th>STATUS</th><th class="n">QTY</th><th class="n">UNIT</th><th class="n">TOTAL</th></tr></thead><tbody id="com-body"></tbody></table><div class="empty" id="com-empty" hidden>No parts match.</div></div>
+    <div class="tools"><button type="button" class="chip on" data-g="" aria-pressed="true">ALL</button><button type="button" class="chip" aria-pressed="false" data-g="Printed Parts">PRINTED</button><button type="button" class="chip" aria-pressed="false" data-g="Purchased Parts">PURCHASED</button><input id="com-q" type="search" placeholder="Search parts..." aria-label="Search parts" autocomplete="off"></div>
+    <div class="cwrap" tabindex="0" role="region" aria-label="Parts table"><table><thead><tr><th>PART</th><th>SIZE</th><th>STATUS</th><th class="n">QTY</th><th class="n">UNIT</th><th class="n">TOTAL</th></tr></thead><tbody id="com-body"></tbody></table><div class="empty" id="com-empty" role="status" hidden>No parts match.</div></div>
     <div class="cfoot">Printed parts are costed by weight at an assumed $30/kg of PLA-CF. A dash means no price or weight yet.</div>
   </div>
 </div>
@@ -1521,7 +1553,7 @@ var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isInterse
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))shut()});
   q.addEventListener('input',render);
   modal.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
-    modal.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');group=c.dataset.g;render()})});
+    modal.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});c.classList.add('on');c.setAttribute('aria-pressed','true');group=c.dataset.g;render()})});
 })();
 </script>
 <div id="uc-modal" role="dialog" aria-modal="true" aria-labelledby="uc-title">
@@ -1553,6 +1585,12 @@ var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isInterse
 </script>
 <script>
 (function(){var s=document.querySelector('#current-build .viz svg');if(s&&s.pauseAnimations&&matchMedia('(prefers-reduced-motion: reduce)').matches)s.pauseAnimations()})();
+/* keep Tab inside whichever dialog is open */
+document.addEventListener('keydown',function(e){
+  var d=e.key==='Tab'&&document.querySelector('[role=dialog].open');if(!d)return;
+  var f=[].slice.call(d.querySelectorAll('button,input,a[href],model-viewer,[tabindex="0"]')).filter(function(n){return n.offsetParent}),a=document.activeElement,i=f.indexOf(a);
+  if(e.shiftKey?i<=0:(i<0||i===f.length-1)){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}
+});
 </script>
 </body>
 </html>
