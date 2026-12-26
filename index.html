@@ -221,23 +221,25 @@ a.underline{transition:color .25s,text-underline-offset .3s}a.underline:hover{te
   #current-build .step.on b{color:rgb(var(--orange))}
   #current-build .viz{background:rgb(var(--alt));border-left:1px solid rgb(var(--line))}
   #current-build svg{width:100%;height:auto;display:block}
-  #arm-svg .jd{fill:rgb(var(--orange));stroke:#111;stroke-width:3}
-  #arm-svg .gp{fill:none;stroke:rgb(var(--mute));stroke-width:3;stroke-dasharray:7 5}
-  #current-build .viz svg{overflow:visible;--w:242 242 244;--k:20 20 24;--d:30 30 34}
-  html[data-theme=light] #current-build .viz svg{--w:255 255 255}
-  #current-build .wh{fill:rgb(var(--w));stroke:rgb(var(--ink));stroke-width:3;stroke-linejoin:round}
-  #current-build .bk{fill:rgb(var(--k));stroke:rgb(var(--ink)/.6);stroke-width:3;stroke-linejoin:round}
-  #current-build .sm{fill:none;stroke:rgb(var(--d));stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-  #current-build .bs{fill:none;stroke:rgb(255 255 255/.28);stroke-width:2.5}
-  #current-build .vt,#current-build .dt{fill:rgb(var(--d))}
-  #current-build .vk{fill:rgb(255 255 255/.4)}
-  #current-build .sc{fill:rgb(255 255 255/.5)}
-  #current-build .jt{fill:rgb(var(--alt));stroke:rgb(var(--orange));stroke-width:7}
-  #current-build .jr{fill:none;stroke:rgb(var(--orange));stroke-width:6}
-  #current-build .tx{font:26px "IBM Plex Mono",monospace;letter-spacing:.08em;fill:rgb(var(--mute))}
-  #current-build .ex,#current-build .dl{fill:none;stroke:rgb(var(--mute));stroke-width:2}
-  #current-build .ex{stroke-dasharray:6 8;stroke-opacity:.6}
-  #current-build .fl{fill:rgb(var(--mute))}
+  /* interactive 3D arm */
+  #lomes-arm{display:flex;flex-direction:column;flex:1;min-height:0}
+  #lomes-arm .la-stage{position:relative;flex:1;min-height:clamp(24rem,118vw,34rem);overflow:hidden;margin:-1.5rem -1.5rem 0}
+  @media(min-width:768px){#lomes-arm .la-stage{margin:-2rem -2rem 0}}
+  #lomes-arm canvas,#lomes-arm .la-poster{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s}
+  #lomes-arm .la-poster{object-fit:contain}
+  #lomes-arm canvas{opacity:0;touch-action:pan-y;cursor:grab}
+  #lomes-arm.la-turn canvas{cursor:grabbing}
+  #lomes-arm.la-ready canvas{opacity:1}#lomes-arm.la-ready .la-poster{opacity:0}
+  #lomes-arm .la-h{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;border:2px solid rgb(var(--orange));background:rgb(var(--orange)/.12);cursor:grab;touch-action:none;padding:0;display:none}
+  #lomes-arm.la-ready .la-h{display:block}
+  #lomes-arm .la-h:hover,#lomes-arm.la-drag .la-h{background:rgb(var(--orange)/.3)}#lomes-arm.la-drag .la-h{cursor:grabbing}
+  #lomes-arm .la-hint{position:absolute;left:1.5rem;top:1.5rem;font:11px "IBM Plex Mono",monospace;letter-spacing:.06em;color:rgb(var(--orange));opacity:0;transition:opacity .4s;pointer-events:none}
+  #lomes-arm.la-ready .la-hint{opacity:1}#lomes-arm .la-hint.gone{opacity:0!important}
+  #lomes-arm .la-bar{display:none;flex-wrap:wrap;gap:8px;margin-top:1rem}#lomes-arm.la-ready .la-bar{display:flex}
+  #lomes-arm .la-bar .pill{min-height:44px;padding:.3rem .9rem;cursor:pointer}
+  #lomes-arm .la-bar .pill:hover{border-color:rgb(var(--orange));color:rgb(var(--orange))}
+  #lomes-arm .la-note{margin-top:.9rem;font-size:.875rem;line-height:1.6;color:rgb(var(--mute))}
+  #lomes-arm.la-off .la-note{display:none}
   @keyframes cbpulse{50%{opacity:.35}}
   @media(max-width:767px){#current-build .viz{border-left:0;border-top:1px solid rgb(var(--line))}}
   @media(prefers-reduced-motion:reduce){#current-build .stage i.on{animation:none}}
@@ -477,67 +479,17 @@ html[data-theme=light] #com-modal .s-bad{color:#b3380f;border-color:rgba(179,56,
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>MODELS<span class="text-mute whitespace-nowrap">/ 2</span></button><button type="button" id="com-btn" class=" inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog">BOM<span class="text-mute whitespace-nowrap">/ 96</span></button><button type="button" class="uc-btn inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog" data-uc="STLs">STLS</button><button type="button" class="uc-btn inline-flex items-center gap-3 border border-orange text-orange px-5 py-3 font-mono text-xs tracking-widest hover:bg-orange hover:text-bg transition-colors" aria-haspopup="dialog" data-uc="Documentation">DOCUMENTATION</button></div>
     </div>
     <div class="md:col-span-5 viz p-6 md:p-8 flex flex-col justify-center">
-      <svg id="arm-svg" viewBox="-200 -262 660 846" role="img" aria-label="Side-view line drawing of the six-axis robotic arm reaching forward with its tool pointing down, slowly moving each of its six joints">
-        <!-- Pose and motion are set in the "robotic arm drawing" script near the end of this page. -->
-        <path d="M-200 500H460" style="stroke:rgb(var(--line));stroke-width:3"/>
-        <!-- base: flared vented shell, J1 gearbox cylinder -->
-        <path class="bk" d="M100 500V434Q102 392 128 366H266Q292 392 295 434V500Z"/>
-        <g class="vk"><rect x="169" y="384" width="10" height="30" rx="5"/><rect x="190" y="384" width="10" height="30" rx="5"/><rect x="211" y="384" width="10" height="30" rx="5"/>
-        <rect x="169" y="430" width="10" height="38" rx="5"/><rect x="190" y="430" width="10" height="38" rx="5"/><rect x="211" y="430" width="10" height="38" rx="5"/></g>
-        <!-- everything above J1 turns with it -->
-        <g id="arm-j1">
-          <rect class="wh" x="147" y="188" width="100" height="42"/>
-          <circle class="bk" cx="195" cy="148" r="60"/>
-          <!-- forearm: J3 to J5, with the J4 roll joint -->
-          <g id="arm-fore">
-            <path class="wh" d="M497 100H598Q622 98 640 86H690V210H640Q622 198 598 196H497Z"/>
-            <g class="vt"><rect x="628" y="97" width="50" height="7" rx="3.5"/><rect x="628" y="113" width="50" height="7" rx="3.5"/><rect x="628" y="129" width="50" height="7" rx="3.5"/><rect x="628" y="196" width="50" height="6" rx="3"/></g>
-            <rect class="bk" x="685" y="82" width="70" height="132"/>
-            <path class="bs" d="M705 82V214"/>
-            <ellipse class="jr" cx="720" cy="148" rx="12" ry="70"/>
-            <circle id="arm-d4" class="jd" cx="732" cy="148" r="10"/>
-            <rect class="wh" x="755" y="96" width="45" height="104"/>
-            <path class="sm" d="M778 96V200"/>
-            <rect class="wh" x="795" y="92" width="65" height="112"/>
-          </g>
-          <!-- tool: J5 to the flange, with the J6 roll joint -->
-          <g id="arm-tool">
-            <!-- gripper: placeholder shape, drawn dashed -->
-            <g id="arm-grip"><path class="gp" d="M1072 112H1096V184H1072Z"/><path id="arm-f1" class="gp" d="M1096 118H1140L1164 132V140H1136L1118 134H1096Z"/><path id="arm-f2" class="gp" d="M1096 178H1140L1164 164V156H1136L1118 162H1096Z"/></g>
-            <rect class="wh" x="850" y="92" width="146" height="112"/>
-            <path class="sm" d="M926 92L966 124M926 204L966 172"/>
-            <rect class="bk" x="995" y="88" width="66" height="120"/>
-            <path class="bs" d="M1012 88V208"/>
-            <rect class="bk" x="1061" y="100" width="9" height="96" rx="2"/>
-            <ellipse class="jr" cx="1028" cy="148" rx="12" ry="64"/>
-            <circle id="arm-d6" class="jd" cx="1040" cy="148" r="10"/>
-            <circle class="bk" cx="850" cy="148" r="58"/>
-            <circle class="wh" cx="850" cy="148" r="46"/>
-            <circle class="sm" cx="850" cy="148" r="28"/>
-            <circle class="jt" cx="850" cy="148" r="20"/>
-          </g>
-          <!-- upper arm: J2 to J3 -->
-          <g id="arm-upper">
-            <path class="wh" d="M195 99H497V197H195A49 49 0 0 1 195 99Z"/>
-            <path class="sm" d="M209 108L315 146L211 187A42 42 0 1 1 209 108Z"/>
-            <path class="sm" d="M428 99V197M443 99V197"/>
-            <circle class="dt" cx="414" cy="148" r="4"/>
-            <circle class="jt" cx="195" cy="148" r="20"/>
-            <circle class="bk" cx="497" cy="148" r="58"/>
-            <rect class="bk" x="455" y="106" width="84" height="84" rx="12"/>
-            <g class="sc"><circle cx="466" cy="117" r="5"/><circle cx="528" cy="117" r="5"/><circle cx="466" cy="179" r="5"/><circle cx="528" cy="179" r="5"/></g>
-            <circle class="jt" cx="497" cy="148" r="20"/>
-          </g>
-        </g>
-        <!-- J1 gearbox -->
-        <rect class="bk" x="133" y="225" width="125" height="142"/>
-        <path class="bs" d="M133 252H258M133 342H258"/>
-        <rect class="bk" x="124" y="355" width="142" height="12" rx="3"/>
-        <ellipse class="jr" cx="195" cy="298" rx="66" ry="13"/>
-        <circle id="arm-d1" class="jd" cx="195" cy="311" r="10"/>
-        <g class="tx" text-anchor="middle"><text x="300" y="306">J1</text><text id="arm-t2" x="0" y="0">J2</text><text id="arm-t3">J3</text><text id="arm-t4">J4</text><text id="arm-t5">J5</text><text id="arm-t6">J6</text></g>
-        <text class="tx" x="-190" y="560">SIDE VIEW, SIMPLIFIED FROM CAD</text>
-      </svg>
+      <!-- Interactive 3D arm. Code and model: assets/js/lomes-arm.js. The picture shows while it loads. -->
+      <div id="lomes-arm" role="group" aria-label="Interactive 3D model of the robotic arm">
+        <div class="la-stage">
+          <img class="la-poster" src="assets/images/robot-arm-3d.webp" width="900" height="1080" alt="3D model of the six-axis robotic arm holding a small box in its gripper" loading="lazy" decoding="async">
+          <canvas aria-hidden="true"></canvas>
+          <button type="button" class="la-h" aria-label="Move the hand. Drag it, or use the arrow keys and Page Up and Page Down."></button>
+          <p class="la-hint" aria-hidden="true">GRAB THE RING AND PULL</p>
+        </div>
+        <div class="la-bar"><button type="button" class="pill la-demo">PLAY DEMO</button><button type="button" class="pill la-grip">CLOSE GRIPPER</button></div>
+        <p class="la-note">This is the real CAD, running the same joint math as the control app I'm using for the arm. Pull the hand and the joints sort themselves out. Drag anywhere else to look around.</p>
+      </div>
     </div>
     <!-- assembly + joint test video -->
     <div id="arm-video" class="md:col-span-12 p-6 md:p-10 pl-7 md:pl-12">
@@ -1485,43 +1437,12 @@ var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isInterse
 })();
 </script>
 <script>
-/* Robotic arm drawing. Angles in degrees: 0 points right, 90 points down.
-   REST is the pose, SWING is how far each joint moves around it, PERIOD is seconds per cycle. */
+/* 3D arm: loads after everything else, and only when a visitor gets close to it */
 (function(){
-  var REST={j1:0,upper:-73,fore:157,j4:0,tool:90,j6:0},
-      SWING={j1:24,upper:5,fore:6,j4:55,tool:7,j6:60},
-      PERIOD={j1:17,upper:13,fore:11,j4:9,tool:8,j6:7},
-      UP=302,FORE=353,CX=195,CY=148,R=Math.PI/180,
-      $=function(i){return document.getElementById('arm-'+i)},svg=$('svg');
-  if(!svg)return;
-  function at(el,x,y){el.setAttribute('cx',x.toFixed(1));el.setAttribute('cy',y.toFixed(1))}
-  function draw(t){
-    var q={},k;for(k in REST)q[k]=REST[k]+SWING[k]*Math.sin(2*Math.PI*t/PERIOD[k]);
-    var ex=CX+UP*Math.cos(q.upper*R),ey=CY+UP*Math.sin(q.upper*R),
-        wx=ex+FORE*Math.cos(q.fore*R),wy=ey+FORE*Math.sin(q.fore*R),c=Math.cos(q.j1*R);
-    $('j1').setAttribute('transform','translate('+CX+' 0) scale('+c.toFixed(4)+' 1) translate(-'+CX+' 0)');
-    $('upper').setAttribute('transform','rotate('+q.upper.toFixed(2)+' '+CX+' '+CY+')');
-    $('fore').setAttribute('transform','translate('+ex.toFixed(1)+' '+ey.toFixed(1)+') rotate('+q.fore.toFixed(2)+') scale(1 -1) translate(-497 -148)');
-    $('tool').setAttribute('transform','translate('+wx.toFixed(1)+' '+wy.toFixed(1)+') rotate('+q.tool.toFixed(2)+') translate(-850 -148)');
-    at($('d1'),CX+66*Math.sin(q.j1*2*R),298+13*Math.cos(q.j1*2*R));
-    at($('d4'),720+12*Math.cos(q.j4*R),148+70*Math.sin(q.j4*R));
-    at($('d6'),1028+12*Math.cos(q.j6*R),148+64*Math.sin(q.j6*R));
-    $('grip').setAttribute('transform','translate(0 148) scale(1 '+Math.cos(q.j6*R).toFixed(3)+') translate(0 -148)');
-    var g=9*(.5+.5*Math.sin(2*Math.PI*t/5));
-    $('f1').setAttribute('transform','translate(0 '+(-g).toFixed(1)+')');$('f2').setAttribute('transform','translate(0 '+g.toFixed(1)+')');
-    function lab(n,x,y){var e=$('t'+n);e.setAttribute('x',(CX+(x-CX)*c).toFixed(1));e.setAttribute('y',(y+10).toFixed(1))}
-    var nx=Math.sin(q.fore*R),ny=-Math.cos(q.fore*R);           /* normal of the forearm */
-    if(ny>0){nx=-nx;ny=-ny}
-    lab(2,CX+92,CY);lab(3,ex+90,ey);
-    lab(4,ex+223*Math.cos(q.fore*R)+nx*100,ey+223*Math.sin(q.fore*R)+ny*100);
-    lab(5,wx-88,wy);lab(6,wx+178*Math.cos(q.tool*R)-94,wy+178*Math.sin(q.tool*R));
-  }
-  draw(0);
-  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)'),on=false,raf=0,t=0,last=0;
-  function tick(now){if(last)t+=Math.min(.05,(now-last)/1000);last=now;draw(t);raf=requestAnimationFrame(tick)}
-  function sync(){var go=on&&!(calm&&calm.matches);if(go&&!raf){last=0;raf=requestAnimationFrame(tick)}else if(!go&&raf){cancelAnimationFrame(raf);raf=0}}
-  if(calm&&calm.addEventListener)calm.addEventListener('change',sync);
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[e.length-1].isIntersecting;sync()}).observe(svg);else{on=true;sync()}
+  var a=document.getElementById('lomes-arm'),done=false;if(!a)return;
+  function load(){if(done)return;done=true;var s=document.createElement('script');s.src='assets/js/lomes-arm.js';s.onerror=function(){a.classList.add('la-off')};document.body.appendChild(s)}
+  function watch(){if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting){o.disconnect();load()}},{rootMargin:'250px'}).observe(a);else load()}
+  if(document.readyState==='complete')watch();else addEventListener('load',watch);
 })();
 </script>
 <div id="models-modal" role="dialog" aria-modal="true" aria-labelledby="models-title">
@@ -1651,7 +1572,6 @@ var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isInterse
 })();
 </script>
 <script>
-(function(){var s=document.querySelector('#current-build .viz svg');if(s&&s.pauseAnimations&&matchMedia('(prefers-reduced-motion: reduce)').matches)s.pauseAnimations()})();
 /* keep Tab inside whichever dialog is open */
 document.addEventListener('keydown',function(e){
   var d=e.key==='Tab'&&document.querySelector('[role=dialog].open');if(!d)return;
